@@ -106,7 +106,6 @@ operaciones:
     Ingresos: 11
         acreditacion sueldo
         sueldo efectivo
-        sueldo efectivo Negro
         Alquileres
         SUAF/anses
         Promociones
@@ -114,10 +113,10 @@ operaciones:
         venta dolares
         varios
 
-importe -> Categoria -> Subcategoria -> MEDIO DE PAGO |-> efectivo  
- |-> cuenta DNI  
- |-> bapro  
- |-> mercado pago  
+importe -> Categoria -> Subcategoria -> MEDIO DE PAGO |-> efectivo
+ |-> cuenta DNI
+ |-> bapro
+ |-> mercado pago
  |-> tarjeta -> cuotas
 
 PANTALLAS:
@@ -175,39 +174,39 @@ PANTALLAS:
     |      Saldos       |----------> muestra saldos
     |   operaciones     |----------> muestra operaciones
   --|  Configuraciones  |
-  | |       Salir       |   
-  | |___________________|  
-  |       
+  | |       Salir       |
+  | |___________________|
+  |
   |      ___________________
   ----> |  configuraciones  |
         |-------------------|
         |    Categorias     |---
         |   subcategorias   |-- |
   ------|  Medios de pago   | | |
-  | ----|     usuarios      | | | 
+  | ----|     usuarios      | | |
   | |   |      Salir        | | |
   | |   |___________________| | |     ___________________
   | |                         | ---> |elige la categoria |
   | |                         |      |-------------------|
   | |                         |      |  Nueva categoria  |
-  | |                         |   |--|    Supermercado   |  
-  | |                         |   |--|     Alimientos    |  
-  | |                         |   |--|     Impuestos     |  
-  | |                         |   |--|         ...       |  
-  | |                         |   |  |       Volver      |  
-  | |                         |   |  |      Cancelar     |  
-  | |                         |   |  |___________________|      
+  | |                         |   |--|    Supermercado   |
+  | |                         |   |--|     Alimientos    |
+  | |                         |   |--|     Impuestos     |
+  | |                         |   |--|         ...       |
+  | |                         |   |  |       Volver      |
+  | |                         |   |  |      Cancelar     |
+  | |                         |   |  |___________________|
   | |                         |   |       ____________________
   | |                         |   -----> | que desea modificar|
   | |                         |          |--------------------|
   | |                         |          |     Descripcion    |---> escribir nueva  descripcion de la categoria
   | |                         |          |       Eliminar     |---> elegir categoria a eliminar (solo las que no estan en uso)
-  | |                         |          |        Volver      | 
-  | |                         |          |       Cancelar     |   
-  | |                         |          |____________________|     
-  | |                         |                                                             
-  | |                         |       ______________________        
-  | |                         -----> |elige la subcategoria |        
+  | |                         |          |        Volver      |
+  | |                         |          |       Cancelar     |
+  | |                         |          |____________________|
+  | |                         |
+  | |                         |       ______________________
+  | |                         -----> |elige la subcategoria |
   | |                                |----------------------|      ___________________
   | |                                |  Nueva subcategoria  |---> | elegir tipo       |
   | |                             |--|     Cooperativa      |     |-------------------|
@@ -215,7 +214,7 @@ PANTALLAS:
   | |                             |--|        ARBA          |     | Gasto             |----|
   | |                             |--|         ...          |     | Cancelar          |    |
   | |                             |  |       Volver         |     |___________________|    |
-  | |                             |  |      Cancelar        |                              | 
+  | |                             |  |      Cancelar        |                              |
   | |                             |  |______________________|      ___________________     |
   | |                             |                               | elije categoria   |<---|
   | |                             |                               |-------------------|
@@ -225,7 +224,7 @@ PANTALLAS:
   | |                             |                               |       Volver      |
   | |                             |                               |      Cancelar     |
   | |                             |                               |___________________|
-  | |                             |                                                         
+  | |                             |
   | |                             |       ____________________
   | |                             -----> | que desea modificar|
   | |                                    |--------------------|
@@ -246,7 +245,7 @@ PANTALLAS:
   | |                                                                 |___________________|
   | |                ___________________
   | --------------->| usuarios          |
-  |                 |-------------------|  
+  |                 |-------------------|
   |                 |   Nuevo usuario   |---
   |             |---|     Usuario 1     |  |
   |             |---|     Usuario 2     |  |
@@ -255,7 +254,7 @@ PANTALLAS:
   |             |   |___________________|  |
   |             |                          |     ___________________
   |             |                          ---> | nivel de usuario  |
-  |             |                               |-------------------| 
+  |             |                               |-------------------|
   |             |                               | 0 admin           |---|
   |             |                               | 1 configuraciones |---|---> ingresa nombre de usuario
   |             |                               | 2 solo operaciones|---|
@@ -272,19 +271,19 @@ PANTALLAS:
   |                 |  |       Cancelar     |  |                            | debito              |
   |                 |  |____________________|  |     ___________________    | cancelar            |
   |                 |                          ---> | nivel de usuario  |   |_____________________|
-  |                 |                               |-------------------| 
+  |                 |                               |-------------------|
   |                 |    _____________________      | 0 admin           |
   |                 --->| medios de pago asig |     | 1 configuraciones |
   |                     |---------------------|     | 2 solo operaciones|
   |                     | debito              |     |      Cancelar     |
-  |                     | cancelar            |     |___________________|     
+  |                     | cancelar            |     |___________________|
   |                     |_____________________|
   |      ___________________
   ----> | Medios de pago    |
         |-------------------|
         |    Nuevo Medio    |---
     |---|      Efectivo     |  |
-    |---|       Debito      |  | 
+    |---|       Debito      |  |
     |---|      Credito      |  |
     |---|        ...        |  |
     |   |      Cancelar     |  |
@@ -300,7 +299,7 @@ PANTALLAS:
          |-----------------|
          | Descripcion     |---> carga descripcion      ________________
          | tipo            |-------------------------> | Tipo de medio  |
-         | saldo actual    |---> cambia el saldo       |----------------| 
+         | saldo actual    |---> cambia el saldo       |----------------|
          | dia cierre      |---> carga dia cierre      | Efectivo       |
          | dia_pago        |---> carga dia pago        | debito         |
          | desactivar      |---> desactivo o reactiva  | credito        |
