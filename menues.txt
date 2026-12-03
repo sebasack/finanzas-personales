@@ -114,10 +114,10 @@ operaciones:
         varios
 
 importe -> Categoria -> Subcategoria -> MEDIO DE PAGO |-> efectivo
- |-> cuenta DNI
- |-> bapro
- |-> mercado pago
- |-> tarjeta -> cuotas
+                                                      |-> cuenta DNI
+                                                      |-> bapro
+                                                      |-> mercado pago
+                                                      |-> tarjeta -> cuotas
 
 PANTALLAS:
 
@@ -312,13 +312,17 @@ PANTALLAS:
              ___________________________
             | Efectivo:         6464,22 |
             | BAPRO:           64646,58 |
-            | MERCADO PAGO SEBA 9598,33 |
-            | MERCADO PAGO fer  4535,33 |
+            | MP SEBA           9598,33 |
+            | MP fer            4535,33 |
             |                  74548,64 |
             |___________________________|
-            | VISA (12/08)    -90234,23 |
+            | VISA Credi(12/08)-9024,23 |
+            | VISA Credi(12/09)-3024,23 |
+            | VISA MP(20/08)   -3034,33 |
             |___________________________|
             | bullmarket        4535,33 |
+            | bullmarket Fer     535,33 |
+            | Brubank Fer        345,42 |
             | fci                635,33 |
             |                   5548,64 |
             |___________________________|

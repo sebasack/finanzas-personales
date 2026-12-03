@@ -11,8 +11,9 @@ COPY . /app
 #RUN pip install pyTelegramBotAPI
 
 RUN pip install python-telegram-bot
+RUN pip install python-dotenv
 
 
 
 # Comando para ejecutar el bot
-CMD ["python", "finanzas_personales.py"]
+CMD ["python","-u", "finanzas_personales.py"]

@@ -11,7 +11,7 @@ from dotenv import load_dotenv
 load_dotenv()
 
 # Obtener el token desde la variable de entorno
-TOKEN = os.getenv('BOT_TOKEN')
+TOKEN = os.getenv('TELEGRAM_TOKEN')
 
 def es_numero(texto):
     try:
@@ -77,12 +77,12 @@ async def mostrar_saldos(query):
 
     items_str="No hay saldos para mostrar."
 
-    items = await consulta_sql("SELECT descripcion || ' $' || saldo FROM medios_pago mp   ")
+    items = await consulta_sql("SELECT descripcion || ' $' || COALESCE(saldo, 0) FROM medios_pago mp   ")
 
 
     if items:
         # Crear un string con los nombres de los items
-        items_str = '\n'.join([item[0] for item in items])
+        items_str = "\n".join([item[0] for item in items])
         items_str="Saldos:\n" + items_str
 
 
@@ -613,12 +613,13 @@ async def menu_command(update: Update, context):
     await menu_principal(update)
 
 def main():
+
     # Inicializa la base de datos
     init_db()
 
 
     # insert_sql('usuarios',['id','nombre'],(5,'nuevousuario'))
-    # print(select_sql('select * from usuarios'))
+    #print(select_sql('select * from usuarios'))
 
     # update_sql('usuarios',['nombre'],('otrousuario',),'id = 5')
     # print(select_sql('select * from usuarios'))
