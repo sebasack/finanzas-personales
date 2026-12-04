@@ -285,14 +285,14 @@ def cambiar_categoria_de_subcategoria(id_subcategoria,id_nueva_categoria):
     conn.commit()
     conn.close()
 
-def cambiar_tipo_de_subcategoria(id_subcategoria,tipo):
+def cambiar_tipo_de_categoria(id_subcategoria,tipo):
 
     conn = sqlite3.connect(DB_NAME)
     cursor = conn.cursor()
   #  print ("update "+id +" con "+ descripcion)
    # Insertar
     cursor.execute('''
-        UPDATE subcategorias
+        UPDATE categorias
            SET tipo = ?
          WHERE id = ?
     ''', (tipo,id_subcategoria))

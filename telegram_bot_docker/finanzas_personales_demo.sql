@@ -25,7 +25,7 @@ INSERT INTO categorias (descripcion, tipo) VALUES
     ('Ingresos',0),         --1
     ('Impuestos',1),        --2
     ('Supermercado',1),     --3
-    ('Transferencias',2),    --4
+    ('Transferencias',2),   --4
     ('Inversiones',3);      --5
 
 INSERT INTO subcategorias (descripcion, id_categoria)  VALUES

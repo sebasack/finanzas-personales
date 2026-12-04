@@ -21,7 +21,7 @@
 └─────────────────────────────<│ id_medio_pago   │
                                │ id_subcategoria │>───┐
                                │ fecha           │    │
-                               │ monto           │    │
+                               │ importe         │    │
                                │ comentario      │    │
                                ╰─────────────────╯    │
                                                       │
@@ -45,8 +45,8 @@
 CREATE TABLE IF NOT EXISTS usuarios (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     nombre TEXT NOT NULL,
-    user_id INTEGER,  -- id de usuario de telegram
-    nivel INTEGER NOT NULL DEFAULT 1, --0=admin, 1=usuario
+    user_id INTEGER,                    -- id de usuario de telegram
+    nivel INTEGER NOT NULL DEFAULT 1,   --0=admin, 1=usuario
     activo INTEGER NOT NULL DEFAULT 1 CHECK (activo IN (0, 1))
 );
 
@@ -72,14 +72,12 @@ CREATE TABLE IF NOT EXISTS medios_pago_usuarios (
 );
 
 
-
 -- Crear una tabla de categorias
 CREATE TABLE IF NOT EXISTS categorias (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     descripcion TEXT NOT NULL,
-    tipo INTEGER NOT NULL DEFAULT 1-- (0=entrada,1=salida, 2=ambas, 3=inversiones)
+    tipo INTEGER NOT NULL DEFAULT 1-- (0=ingreso,1=gasto, 2=ambas, 3=inversiones)
 );
-
 
 
 -- Crear una tabla de subcategorias
@@ -90,7 +88,6 @@ CREATE TABLE IF NOT EXISTS subcategorias (
     activo INTEGER NOT NULL DEFAULT 1 CHECK (activo IN (0, 1)),
     foreign key(id_categoria) references categorias(id)
 );
-
 
 
 -- Crear una tabla para almacenar las operaciones

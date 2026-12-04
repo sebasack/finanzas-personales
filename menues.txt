@@ -29,89 +29,7 @@ subcategorias - Subcategorias
 medios_pago - Medios de Pago
 usurios - Usuarios
 
-operaciones:
 
-    Supermercados 1
-        franco
-        cooperativa
-        chango mas
-        vea
-        makro
-        la banderita
-        otro
-    Alimentos 2
-        verduleria
-        carniceria
-        polleria
-        fabrica pastas
-        panaderia
-        dietetica
-        quesos
-        vinos
-        pescaderia
-        rotiseria
-        heladeria
-    Varios 3
-        kiosco
-        mercado libre
-        regalos
-        ropa
-        peluqueria
-        conciliacion
-        ferreteria
-        rifas
-        recarga SUBE
-    Educacion 4
-        escuela
-        ingles
-        fotocopias
-        utiles
-    Esparcimiento 5
-        salidas
-        viajes
-        gimnacio
-        futbol
-    Gastos Medicos 6
-        farmacia
-        visita medico
-        analisis
-        estudios
-        bonos obra social
-    Otros 7
-        nafta
-        service Auto
-        veterinario
-        comida perro
-    Inversiones: 8
-        bullmarket
-        brubank
-        fci
-        plazo fijo
-        ganancias
-        perdidas
-    Transferencias: 9
-        entre cuentas
-        a terceros
-        conciliacion
-    Impuestos y Servicios: 10
-        arba
-        inmobiliario
-        patente
-        edes
-        camuzzi
-        seguro auto
-        seguro casa
-        recarga celular
-        pago tarjeta credito
-    Ingresos: 11
-        acreditacion sueldo
-        sueldo efectivo
-        Alquileres
-        SUAF/anses
-        Promociones
-        inversiones
-        venta dolares
-        varios
 
 importe -> Categoria -> Subcategoria -> MEDIO DE PAGO |-> efectivo
                                                       |-> cuenta DNI
@@ -189,58 +107,56 @@ PANTALLAS:
   | |   |      Salir        | | |
   | |   |___________________| | |     ___________________
   | |                         | ---> |elige la categoria |
-  | |                         |      |-------------------|
-  | |                         |      |  Nueva categoria  |
-  | |                         |   |--|    Supermercado   |
-  | |                         |   |--|     Alimientos    |
-  | |                         |   |--|     Impuestos     |
-  | |                         |   |--|         ...       |
-  | |                         |   |  |       Volver      |
-  | |                         |   |  |      Cancelar     |
+  | |                         |      |-------------------|          ___________________
+  | |                         |      |  Nueva categoria  |-------> | elegir tipo       |---> escribir la descripcion de la nueva categoria
+  | |                         |   |--|    Supermercado   |         |-------------------|
+  | |                         |   |--|     Alimientos    |         | Ingreso           |
+  | |                         |   |--|     Impuestos     |         | Gasto             |
+  | |                         |   |--|         ...       |         | Inversion         |
+  | |                         |   |  |       Volver      |         | Cancelar          |
+  | |                         |   |  |      Cancelar     |         |___________________|
   | |                         |   |  |___________________|
   | |                         |   |       ____________________
   | |                         |   -----> | que desea modificar|
   | |                         |          |--------------------|
   | |                         |          |     Descripcion    |---> escribir nueva  descripcion de la categoria
   | |                         |          |       Eliminar     |---> elegir categoria a eliminar (solo las que no estan en uso)
-  | |                         |          |        Volver      |
-  | |                         |          |       Cancelar     |
-  | |                         |          |____________________|
-  | |                         |
+  | |                         |          |         Tipo       |---
+  | |                         |          |        Volver      |  |    ___________________
+  | |                         |          |       Cancelar     |  --> | elegir tipo       |
+  | |                         |          |____________________|      |-------------------|
+  | |                         |                                      | Ingreso           |
+  | |                         |                                      | Gasto             |
+  | |                         |                                      | Inversion         |
+  | |                         |                                      | Cancelar          |
+  | |                         |                                      |___________________|
   | |                         |       ______________________
   | |                         -----> |elige la subcategoria |
   | |                                |----------------------|      ___________________
-  | |                                |  Nueva subcategoria  |---> | elegir tipo       |
+  | |                                |  Nueva subcategoria  |---> | elegir categoria  |
   | |                             |--|     Cooperativa      |     |-------------------|
-  | |                             |--|         VEA          |     | Ingreso           |----|
-  | |                             |--|        ARBA          |     | Gasto             |----|
-  | |                             |--|         ...          |     | Cancelar          |    |
-  | |                             |  |       Volver         |     |___________________|    |
-  | |                             |  |      Cancelar        |                              |
-  | |                             |  |______________________|      ___________________     |
-  | |                             |                               | elije categoria   |<---|
-  | |                             |                               |-------------------|
-  | |                             |                               |   Supermercado    |---|
-  | |                             |                               |    Alimientos     |---|-->  escribir descripcion de la subcategoria
-  | |                             |                               |        ...        |---|
-  | |                             |                               |       Volver      |
-  | |                             |                               |      Cancelar     |
-  | |                             |                               |___________________|
+  | |                             |--|         VEA          |     |    Supermercado   |
+  | |                             |--|        ARBA          |     |     Alimientos    |
+  | |                             |--|         ...          |     |        ...        |
+  | |                             |  |       Volver         |     |       Volver      |
+  | |                             |  |      Cancelar        |     |      Cancelar     |
+  | |                             |  |______________________|     |___________________|
+  | |                             |
+  | |                             |
   | |                             |
   | |                             |       ____________________
   | |                             -----> | que desea modificar|
   | |                                    |--------------------|
   | |                                    |     Descripcion    |---> escribir nueva  descripcion de la categoria
-  | |                                    |       Eliminar     |---> elegir categoria a eliminar (solo las que no estan en uso)
-  | |                                    |         Tipo       |----------------------------
-  | |                                    |      Categoria     |---                        |
-  | |                                    |        Volver      |  |                        |    ___________________
-  | |                                    |       Cancelar     |  |                        --> | elegir tipo       |
-  | |                                    |____________________|  |     ___________________    |-------------------|
-  | |                                                            ---> |elije categoria    |   | Ingreso           |
-  | |                                                                 |-------------------|   | Gasto             |
-  | |                                                                 |   Supermercado    |   | Cancelar          |
-  | |                                                                 |    Alimientos     |   |___________________|
+  | |                                    |       Eliminar     |---> elegir categoria a eliminar (solo las que no estan en uso)  | |
+  | |                                    |      Categoria     |---
+  | |                                    |        Volver      |  |
+  | |                                    |       Cancelar     |  |
+  | |                                    |____________________|  |     ___________________
+  | |                                                            ---> |elije categoria    |
+  | |                                                                 |-------------------|
+  | |                                                                 |   Supermercado    |
+  | |                                                                 |    Alimientos     |
   | |                                                                 |        ...        |
   | |                                                                 |       Volver      |
   | |                                                                 |      Cancelar     |

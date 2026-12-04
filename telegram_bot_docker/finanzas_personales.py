@@ -410,6 +410,9 @@ async def button_handler(update: Update, context):
         await menu_editar_categorias( update.callback_query)
 
     elif option ==  'nueva_categoria' :
+        await menu_nuevo_tipo_categoria( update.callback_query)
+
+    elif  option.startswith( 'nueva_categoria_') and  (option.endswith( '_tipo_0') or  option.endswith( '_tipo_1')or  option.endswith( '_tipo_2')or  option.endswith( '_tipo_3')):
        # print('nueva_categoria ' + str(user_id))
         user_states[user_id] ={"estado":'nueva_categoria'}
         await query.edit_message_text("Ingrese la descripcion de la nueva categoria:")
@@ -420,9 +423,32 @@ async def button_handler(update: Update, context):
         descripcion_anterior = option.split('_')[3]
         await query.edit_message_text("Ingrese el nuevo nombre de la categoria '"+descripcion_anterior+"':")
 
-    elif option.startswith( 'modificar_categoria_'):
-       # print('modificar categoria')
-        await menu_elegir_tipo_modificacion_categoria( update.callback_query)
+    elif option.startswith( 'modificar_categoria_') and option.endswith( '_tipo')  :
+       #print('modificar tipo de categoria')
+        await menu_cambiar_tipo_categoria( update.callback_query)
+
+    elif option.startswith( 'modificar_categoria_') and (option.endswith( '_tipo_0') or  option.endswith( '_tipo_1')or  option.endswith( '_tipo_2')or  option.endswith( '_tipo_3')):
+        #print('nueva_subcategoria ' + option)
+
+        id_categoria = option.split('_')[2]
+        tipo = option.split('_')[5]
+
+        descripcion_tipo='Ingreso'
+        if tipo=='1':
+            descripcion_tipo='Gasto'
+        if tipo=='2':
+            descripcion_tipo='Ambos'
+        if tipo=='3':
+            descripcion_tipo='Inversion'
+
+
+        # cambio el tipo de la subcategoria
+        cambiar_tipo_de_categoria(id_categoria,tipo)
+
+        # print('Se elimino la categoria "'+descripcion+'"')
+        await query.edit_message_text('Se asigno el tipo "'+descripcion_tipo+'"' + " a la categoria")
+
+
 
     elif option.startswith( 'modificar_categoria_') and option.endswith( '_eliminar')  :
         print('eliminar categoria')
@@ -440,6 +466,10 @@ async def button_handler(update: Update, context):
         #limpio estado
         user_states[user_id] = {"estado":""}
 
+    elif option.startswith( 'modificar_categoria_'):
+       # print('modificar categoria')
+        await menu_elegir_tipo_modificacion_categoria( update.callback_query)
+
 ###################################################################################
     elif option ==  'subcategorias' :
         await menu_editar_subcategorias( update.callback_query)
@@ -447,7 +477,7 @@ async def button_handler(update: Update, context):
     elif option ==  'nueva_subcategoria' :
       #  print('nueva_subcategoria ' + option)
 
-        await menu_cargar_nueva_subcategoria_tipo(update.callback_query)
+        await menu_cargar_nueva_subcategoria_categoria(update.callback_query)
 
     elif option.startswith( 'nueva_sub_') and option.endswith( '_desc'):
        # print('cambiar descripcion categoria ')
@@ -462,7 +492,7 @@ async def button_handler(update: Update, context):
 
     elif option.startswith( 'mod_sub_') and option.endswith( '_desc'):
         user_states[user_id] ={"estado":option}
-      #  descripcion_anterior = option.split('_')[3]
+
         await query.edit_message_text("Ingrese el nuevo nombre de la subcategoria:")
 
     elif option.startswith( 'mod_sub_') and option.endswith( '_ncat'):
@@ -477,39 +507,11 @@ async def button_handler(update: Update, context):
        # print('Se elimino la categoria "'+descripcion+'"')
         await query.edit_message_text('Se asigno la categoria "'+id_nueva_categoria+'"' + " a la categoria")
 
-
-
         user_states[user_id] ={"estado":option}
 
     elif option.startswith( 'mod_sub_') and option.endswith( '_cat'):
-        #user_states[user_id] ={"estado":option}
-        #descripcion_anterior = option.split('_')[3]
 
         await menu_cargar_nueva_categoria_subcategoria(update.callback_query)
-
-    elif option.startswith( 'mod_sub_') and option.endswith( '_tipo'):
-        #user_states[user_id] ={"estado":option}
-        #descripcion_anterior = option.split('_')[3]
-
-        await menu_cambiar_tipo_subcategoria(update.callback_query)
-
-
-    elif option.startswith( 'mod_sub_') and (option.endswith( '_tipo_0') or  option.endswith( '_tipo_1')):
-        #   print('nueva_subcategoria ' + option)
-        id_subcategoria = option.split('_')[2]
-        tipo = option.split('_')[4]
-
-        descripcion_tipo='Ingreso'
-        if tipo==0:
-            descripcion_tipo='Gasto'
-
-        # cambio el tipo de la subcategoria
-        cambiar_tipo_de_subcategoria(id_subcategoria,tipo)
-
-        # print('Se elimino la categoria "'+descripcion+'"')
-        await query.edit_message_text('Se asigno el tipo "'+descripcion_tipo+'"' + " a la categoria")
-
-
 
     elif option.startswith( 'mod_sub_') and option.endswith( '_eliminar'):
 
