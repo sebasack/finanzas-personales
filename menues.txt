@@ -161,12 +161,14 @@ PANTALLAS:
                             |_____________________|
 
                                     ingresar datos extras
-                                     ___________________
-                                    |      GUARDAR      |
-                                    |   Cambiar Fecha   |
-                                    |       Volver      |
-                                    |      Cancelar     |
-                                    |___________________|
+                                     ____________________
+                                    |      GUARDAR       |
+                                    | Agregar Comentario |
+                                    |       Cuotas       |  (si es con tarjeta)
+                                    |   Cambiar Fecha    |
+                                    |       Volver       |
+                                    |      Cancelar      |
+                                    |____________________|
 
 
     MENU
@@ -309,23 +311,20 @@ PANTALLAS:
 
 
      Saldos
-             ___________________________
-            | Efectivo:         6464,22 |
-            | BAPRO:           64646,58 |
-            | MP SEBA           9598,33 |
-            | MP fer            4535,33 |
-            |                  74548,64 |
-            |___________________________|
-            | VISA Credi(12/08)-9024,23 |
-            | VISA Credi(12/09)-3024,23 |
-            | VISA MP(20/08)   -3034,33 |
-            |___________________________|
-            | bullmarket        4535,33 |
-            | bullmarket Fer     535,33 |
-            | Brubank Fer        345,42 |
-            | fci                635,33 |
-            |                   5548,64 |
-            |___________________________|
-            |    Exportar informacion   |
-            |___________________________|
+             ____________________________
+            | Saldos:                    |
+            | Efectivo           6464,22 |
+            | BAPRO             64646,58 |
+            | MP SEBA            9598,33 |
+            | MP fer             4535,33 |
+            |                   74548,64 |
+            |____________________________|
+            | Creditos:                  |
+            | VISA Credi(12/08) -9024,23 |
+            | VISA Credi(12/09) -3024,23 |
+            | VISA MP(20/08)    -3034,33 |
+            |                   -4548,64 |
+            |____________________________|
+            |    Exportar informacion    |
+            |____________________________|
 

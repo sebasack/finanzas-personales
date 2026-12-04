@@ -1,100 +1,108 @@
--- Crear una tabla para almacenar los usuarios
 
+/*
+-- ┼ DISEÑO ┼
+
+    ┌─────────────┐            ┌──────────────────────┐           ┌───────────┐
+    │ medios_pago │            │ medios_pago_usuarios │           │ usuarios  │
+    ├─────────────┤            ├──────────────────────┤           ├───────────┤
+┌──>│ id          │<──────────<│ id_medio_pago        │     ┌────>│ id        │<──┐
+│   │ tipo        │            │ id_usuario           │>────┘     │ nombre    │   │
+│   │ descripcion │            ╰──────────────────────╯           │ user_id   │   │
+│   │ saldo       │                                               │ nivel     │   │
+│   │ dia_cierre  │                                               │ estado    │   │
+│   │ dia_pago    │                                               └───────────┘   │
+│   │ estado      │                                                               │
+│   └─────────────┘                                                               │
+│                              ┌─────────────────┐                                │
+│                              │ operaciones     │                                │
+│                              ├─────────────────┤                                │
+│                              │ id              │                                │
+│                              │ id_usuario      │>───────────────────────────────┘
+└─────────────────────────────<│ id_medio_pago   │
+                               │ id_subcategoria │>───┐
+                               │ fecha           │    │
+                               │ monto           │    │
+                               │ comentario      │    │
+                               ╰─────────────────╯    │
+                                                      │
+    ┌─────────────┐            ┌───────────────┐      │
+    │ categorias  │            │ subcategorias │      │
+    ├─────────────┤            ├───────────────┤      │
+    │ id          │<─────┐     │ id            │<─────┘
+    │ descripcion │      ╰────<│ id_categoria  │
+    │ tipo        │            │ descripcion   │
+    ╰─────────────╯            │ estado        │
+                               ╰───────────────╯
+
+
+*/
+
+
+
+
+
+-- Crear una tabla para almacenar los usuarios
 CREATE TABLE IF NOT EXISTS usuarios (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
-    nombre TEXT,
-    user_id INTEGER,        
-    nivel INTEGER
+    nombre TEXT NOT NULL,
+    user_id INTEGER,  -- id de usuario de telegram
+    nivel INTEGER NOT NULL DEFAULT 1, --0=admin, 1=usuario
+    activo INTEGER NOT NULL DEFAULT 1 CHECK (activo IN (0, 1))
 );
-
-    
-
--- Inserto usuario administrador
-
-INSERT INTO usuarios ( nombre, user_id, nivel) VALUES  
-    ('Sebastian', 1252230064,0);
-         
 
 
 -- Crear una tabla para almacenar las medios de pago
-
 CREATE TABLE IF NOT EXISTS medios_pago (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
-    tipo INTEGER,     -- 0=efectivo, 1=debito, 2=credito
-    descripcion TEXT,
-    saldo REAL,
-    dia_cierre INTEGER,        
-    dia_pago INTEGER
+    tipo INTEGER NOT NULL DEFAULT 1,     -- 0=efectivo, 1=debito, 2=credito, 3=inversiones
+    descripcion TEXT NOT NULL,
+    saldo REAL NOT NULL DEFAULT 0,
+    dia_cierre INTEGER,
+    dia_pago INTEGER,
+    activo INTEGER NOT NULL DEFAULT 1 CHECK (activo IN (0, 1))
 );
-        
-       
-INSERT INTO medios_pago (tipo, descripcion, saldo) VALUES
-    (0,'Efectivo',0),
-    (1,'Mercado pago',0), 
-    (2,'VISA',0);
 
 
 -- Crear una tabla para almacenar la relacion entre medios de pago y usuarios
-
 CREATE TABLE IF NOT EXISTS medios_pago_usuarios (
-    id_medio_pago INTEGER,     
-    id_usuario INTEGER,
+    id_medio_pago INTEGER NOT NULL,
+    id_usuario INTEGER NOT NULL,
     foreign key(id_medio_pago) references medios_pago(id),
     foreign key(id_usuario) references usuarios(id)
 );
-    
 
-INSERT INTO medios_pago_usuarios (id_medio_pago, id_usuario) VALUES 
-    (1,1),
-    (2,1),
-    (3,1);
-    
+
 
 -- Crear una tabla de categorias
-
 CREATE TABLE IF NOT EXISTS categorias (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
-    descripcion TEXT,
-    tipo INTEGER -- (0=entrada,1=salida, 2=ambas)
+    descripcion TEXT NOT NULL,
+    tipo INTEGER NOT NULL DEFAULT 1-- (0=entrada,1=salida, 2=ambas, 3=inversiones)
 );
 
-    
-INSERT INTO categorias (descripcion, tipo) VALUES
-    ('Ingresos',0), 
-    ('Impuestos',1),
-    ('Supermercado',1),
-    ('Transferencias',2);
+
 
 -- Crear una tabla de subcategorias
-
 CREATE TABLE IF NOT EXISTS subcategorias (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
-    descripcion TEXT,
-    id_categoria INTEGER,
+    descripcion TEXT NOT NULL,
+    id_categoria INTEGER NOT NULL,
+    activo INTEGER NOT NULL DEFAULT 1 CHECK (activo IN (0, 1)),
     foreign key(id_categoria) references categorias(id)
 );
-
-INSERT INTO subcategorias (descripcion, id_categoria)  VALUES 
-    ('Acreditacion sueldo',1), 
-    ('Municipal',2), 
-    ('Franco',3),     
-    ('Chango Mas',3),
-    ('Cooperativa',3);                          
-  
 
 
 
 -- Crear una tabla para almacenar las operaciones
-
 CREATE TABLE IF NOT EXISTS operaciones (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
-    id_usuario INTEGER,
-    id_subcategoria INTEGER,
-    fecha  DATETIME DEFAULT CURRENT_TIMESTAMP,
-    monto REAL,        
-    id_medio_pago INTEGER,
-    cuota INTEGER,
-    foreign key(id_usuario) references usuarios(id),     
-    foreign key(id_subcategoria) references subcategorias(id),     
-    foreign key(id_medio_pago) references medios_pago(id)    
+    id_usuario INTEGER NOT NULL,
+    id_subcategoria INTEGER NOT NULL,
+    id_medio_pago INTEGER NOT NULL,
+    fecha  DATETIME DEFAULT CURRENT_TIMESTAMP, -- si es pago en cuotas el la fecha de pago de la cuota
+    importe REAL NOT NULL,
+    comentario TEXT,
+    foreign key(id_usuario) references usuarios(id),
+    foreign key(id_subcategoria) references subcategorias(id),
+    foreign key(id_medio_pago) references medios_pago(id)
 );

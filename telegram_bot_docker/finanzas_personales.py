@@ -5,6 +5,7 @@
 from menues import * #Importamos todas las funciones de menues
 import os
 import re
+import html
 from dotenv import load_dotenv
 
 # Cargar las variables de entorno desde el archivo .env
@@ -52,7 +53,7 @@ async def mostrar_operaciones(query):
 
     items_str="No hay operaciones para mostrar."
 
-    items = await consulta_sql('''SELECT op.fecha  || ' ' || us.nombre || ' $' || op.monto
+    items = await consulta_sql('''SELECT op.fecha  || ' ' || us.nombre || ' $' || op.importe
                                     FROM operaciones op
                                          JOIN usuarios us on us.id=op.id_usuario
                                    ORDER BY op.fecha
@@ -71,27 +72,37 @@ async def mostrar_operaciones(query):
         await query.edit_message_text(items_str)
 
 
+
+def formatear_numero(n):
+    return f"{n:,.0f}".replace(",", ".")
+
+
 # Función que muestra el contenido de la base de datos
 async def mostrar_saldos(query):
-
-
-    items_str="No hay saldos para mostrar."
-
-    items = await consulta_sql("SELECT descripcion || ' $' || COALESCE(saldo, 0) FROM medios_pago mp   ")
-
-
+    items_str = "No hay saldos para mostrar."
+    items = await consulta_sql('''SELECT descripcion,
+                                         COALESCE(saldo, 0)
+                                    FROM medios_pago mp   ''')
     if items:
-        # Crear un string con los nombres de los items
-        items_str = "\n".join([item[0] for item in items])
-        items_str="Saldos:\n" + items_str
+        total = sum(n for _, n in items)
+        etiqueta_total = "TOTAL"
 
+        ancho_texto = max(max(len(str(t)) for t, _ in items), len(etiqueta_total))
+        ancho_num = max(max(len(formatear_numero(n)) for _, n in items), len(formatear_numero(total)))
 
-    if query.message.text.lower() == 'saldos': # se escribio saldos o se apreto el boton
-        await query.message.reply_text(items_str)
-    else: # se pidieron saldos desde el menu ppal
-        await query.edit_message_text(items_str)
+        lineas = [
+            f"{texto:<{ancho_texto}}  {formatear_numero(numero):>{ancho_num}}"
+            for texto, numero in items
+        ]
+        lineas.append("-" * (ancho_texto + 2 + ancho_num))
+        lineas.append(f"{etiqueta_total:<{ancho_texto}}  {formatear_numero(total):>{ancho_num}}")
 
-
+        tabla = "\n".join(lineas)
+        items_str = f"<pre>{html.escape(tabla)}</pre>"
+    if query.message.text.lower() == 'saldos':  # se escribio saldos o se apreto el boton
+        await query.message.reply_text(items_str, parse_mode="HTML")
+    else:  # se pidieron saldos desde el menu ppal
+        await query.edit_message_text(items_str, parse_mode="HTML")
 
 
 # Función que procesa los mensajes de texto

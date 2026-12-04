@@ -1,22 +1,28 @@
 # finanzas-personales
 
+Manejara entradas de dinero, que se guardaran en medios_pago y salidas que se guardaran en operaciones y se restaran de medios_pago,
+Los pagos con tarjeta de credito se sumaran en medios_pago y se guardaran en operaciones , si es en cuotas se guardara en comentarios las cuotas (1 de 5)
+    Cuanod se pague la tarjeta se restara de medios_pago
+
+
+
 opciones de otro bot:
 
--   /open - iniciar la aplicación;
--   Estadísticas o /stats - muestra tus gastos;
--   Eliminar o /delete - eliminar tu último registro;
--   Historial o /list - obtienes la lista de todos los registros;
--   Exportar o /export - descargas el historial en formato CSV;
--   Cancelar o /cancel - cancelar la operación actual;
--   Ajustes o /settings - configuración del bot;
--   Establecer moneda o /set_currency - establecer la moneda principal;
--   Establecer idioma o /set_lang - cambiar el idioma;
--   Suscripción o /subscription - obtenga información sobre las funcionalidades de pago;
--   Ayuda o /help - obtén esta información de ayuda.
--   Listar categorías o /list_categories
--   Añadir categoría o /add_category
--   Editar categoría o /edit_category
--   Eliminar categoría o /delete_category
+- /open - iniciar la aplicación;
+- Estadísticas o /stats - muestra tus gastos;
+- Eliminar o /delete - eliminar tu último registro;
+- Historial o /list - obtienes la lista de todos los registros;
+- Exportar o /export - descargas el historial en formato CSV;
+- Cancelar o /cancel - cancelar la operación actual;
+- Ajustes o /settings - configuración del bot;
+- Establecer moneda o /set_currency - establecer la moneda principal;
+- Establecer idioma o /set_lang - cambiar el idioma;
+- Suscripción o /subscription - obtenga información sobre las funcionalidades de pago;
+- Ayuda o /help - obtén esta información de ayuda.
+- Listar categorías o /list_categories
+- Añadir categoría o /add_category
+- Editar categoría o /edit_category
+- Eliminar categoría o /delete_category
 
 ---
 
@@ -114,8 +120,8 @@ operaciones:
         venta dolares
         varios
 
-importe -> Categoria -> Subcategoria -> MEDIO DE PAGO |-> efectivo  
- |-> cuenta DNI  
- |-> bapro  
- |-> mercado pago  
- |-> tarjeta -> cuotas
+importe -> Categoria -> Subcategoria -> MEDIO DE PAGO |-> efectivo
+|-> cuenta DNI
+|-> bapro
+|-> mercado pago
+|-> tarjeta -> cuotas
