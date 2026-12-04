@@ -294,7 +294,7 @@ async def process_message(update: Update, context):
         #reemplazo el punto por la coma
         text=text.replace(',','.')
 
-        importe = text
+        importe =text
         # inicializo el usuario en vacio
         user_states[user_id] = {"estado":"cargando_operacion"}
 
@@ -344,8 +344,9 @@ async def button_handler(update: Update, context):
         partes_categoria = option.split('_')
 
         # Actualiza el estado del usuario
-        user_states[user_id]['id_categoria'] =partes_categoria[1]
-        user_states[user_id]['categoria'] =partes_categoria[2]
+        user_states[user_id]['id_categoria'] = partes_categoria[1]
+        user_states[user_id]['tipo_categoria'] =partes_categoria[2]
+        user_states[user_id]['categoria'] =partes_categoria[3]
         await menu_subcategoria(query)
 
     elif option.startswith( 'subcategoria_' ):
@@ -367,18 +368,17 @@ async def button_handler(update: Update, context):
         user_states[user_id]['medio_pago'] =partes_medio_pago[2]
         await query.edit_message_text(text=str(user_states[user_id]['importe']) + " pesos en '" + user_states[user_id]['subcategoria']+ "' con '" + user_states[user_id]['medio_pago'] + "'")
 
-        print(str(user_states[user_id]['importe']) + ";" + user_states[user_id]['subcategoria']+ ";" + user_states[user_id]['medio_pago'])
+        print(str(user_states[user_id]['importe']) + ";" + user_states[user_id]['subcategoria']+ ";" + user_states[user_id]['medio_pago']+ ";" + user_states[user_id]['tipo_categoria'])
 
         id_usuario = await id_usuario_db( user_id)
 
         # Guardar el mensaje en la base de datos
-        guardar_operacion(id_usuario,  datetime.today,user_states[user_id]['importe'], user_states[user_id]['id_subcategoria'],user_states[user_id]['id_medio_pago'])
+        guardar_operacion(id_usuario, float(user_states[user_id]['importe']), user_states[user_id]['id_subcategoria'],user_states[user_id]['id_medio_pago'])
 
         # actualizo los saldos del medio de pago
-        actualizar_saldos(user_states[user_id]['id_medio_pago'],user_states[user_id]['importe'] )
+        actualizar_saldos(user_states[user_id]['id_medio_pago'],user_states[user_id]['importe'],user_states[user_id]['tipo_categoria'])
 
         user_states[user_id] = {"estado":""}
-
 
     elif option == 'cambiar_categoria' :
 
@@ -386,7 +386,6 @@ async def button_handler(update: Update, context):
         user_states[user_id]['estado'] ='agregando_nueva_categoria'
 
         await menu_categoria(update)
-
 
     elif option ==  'cambiar_subcategoria' :
         await menu_subcategoria(update.callback_query)

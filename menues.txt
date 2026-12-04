@@ -67,7 +67,6 @@ PANTALLAS:
                     |      Cancelar     |
                     |___________________|
 
-
                             ingresar medio de pago (muestra los medios de pago asociados a la subcategoria y al usuario, ordenados por uso)
                              _____________________
                             |       Efectivo      |

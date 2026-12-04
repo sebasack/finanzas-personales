@@ -21,12 +21,15 @@ async def menu_categoria(update: Update):
 
 
     # cargo las categorias desde la db
-    filas = await consulta_sql("SELECT id, descripcion FROM categorias")
+    filas = await consulta_sql('''SELECT id,
+                                         descripcion,
+                                         tipo
+                                    FROM categorias''')
 
     keyboard = []
     for fila in filas:
         descripcion = fila[1]
-        id = 'categoria_' + repr(fila[0]) + '_' + fila[1]
+        id = 'categoria_' + repr(fila[0]) + '_' + repr(fila[2]) + '_' + fila[1]
         keyboard.append([InlineKeyboardButton(descripcion, callback_data= id)])
 
     keyboard.append([InlineKeyboardButton('Cancelar operacion', callback_data= 'cancelar')])
@@ -49,10 +52,16 @@ async def menu_subcategoria(query):
 
     user_id = query.from_user.id
 
+
     id_categoria= user_states[user_id]['id_categoria']
 
+
      # cargo las subcategorias desde la db
-    filas = await consulta_sql("SELECT id, descripcion FROM subcategorias WHERE activo=1 AND id_categoria=" + str(id_categoria ))
+    filas = await consulta_sql('''SELECT id,
+                                         descripcion
+                                    FROM subcategorias
+                                   WHERE activo = 1 AND
+                                         id_categoria = ''' + str(id_categoria ))
 
 
   #  print(filas)
@@ -113,7 +122,7 @@ async def menu_medio_de_pago(query,id_usuario):
         texto = 'FALTA CARGAR MEDIOS DE PAGO!'
 
      # Edita el mensaje actual para mostrar el submenú
-    #await query.edit_message_text("Elige una opción del submenú:", reply_markup=reply_markup)
+
     await query.edit_message_text("Ingresaste $" + str(user_states[user_id]['importe'])  + " en '"+ user_states[user_id]['subcategoria']  +"', "+texto, reply_markup=reply_markup)
 
 

@@ -76,7 +76,7 @@ CREATE TABLE IF NOT EXISTS medios_pago_usuarios (
 CREATE TABLE IF NOT EXISTS categorias (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     descripcion TEXT NOT NULL,
-    tipo INTEGER NOT NULL DEFAULT 1-- (0=ingreso,1=gasto, 2=ambas, 3=inversiones)
+    tipo INTEGER NOT NULL DEFAULT 1       -- (0=ingreso,1=gasto, 2=transferencia, 3=inversiones)
 );
 
 

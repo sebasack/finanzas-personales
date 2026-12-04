@@ -169,7 +169,7 @@ async def consulta_sql(sql):
     return resultado
 
 # Función que guarda los mensajes en la base de datos
-def guardar_operacion(id_usuario, fecha,importe,id_subcategoria,id_medio_pago):
+def guardar_operacion(id_usuario,  importe, id_subcategoria, id_medio_pago):
     conn = sqlite3.connect(DB_NAME)
     cursor = conn.cursor()
 
@@ -177,10 +177,9 @@ def guardar_operacion(id_usuario, fecha,importe,id_subcategoria,id_medio_pago):
    # print("chat:",chat_id," id_usuario: ",id_usuario," importe: " , importe, " subcategoria:",subcategoria," fecha: ",str(fecha)," id_medio_pago:",id_medio_pago)
 
    # Insertar el mensaje en la tabla
-    cursor.execute('''
-        INSERT INTO operaciones (id_usuario, id_subcategoria, importe,id_medio_pago)
-        VALUES (?, ?, ?, ?)
-    ''', (id_usuario, id_subcategoria, importe, id_medio_pago))
+    cursor.execute('''INSERT INTO operaciones (id_usuario, id_subcategoria, importe,id_medio_pago)
+                      VALUES (?, ?, ?, ?)
+                   ''', (id_usuario, id_subcategoria, importe, id_medio_pago))
 
     conn.commit()
     conn.close()
@@ -224,17 +223,22 @@ def crear_nueva_categoria(tipo,id_categoria,descripcion):
 
 
 
-def actualizar_saldos(id_medio_pago,importe):
+def actualizar_saldos(id_medio_pago,importe,tipo_categoria):
+
+
+    #tipo_categoria (0=ingreso,1=gasto, 2=ambas, 3=inversiones)
+    if int(tipo_categoria)==0 :
+        importe=float(importe)*-1
+
     conn = sqlite3.connect(DB_NAME)
     cursor = conn.cursor()
 
    # print (importe)
    # Insertar el mensaje en la tabla
-    cursor.execute('''
-        UPDATE medios_pago
-           SET saldo = saldo - ?
-        WHERE id = ?
-    ''', (importe, id_medio_pago))
+    cursor.execute(''' UPDATE medios_pago
+                          SET saldo = saldo - ?
+                        WHERE id = ?
+                   ''', (importe, id_medio_pago))
 
     conn.commit()
     conn.close()
@@ -245,11 +249,10 @@ def actualizar_descripcion_categoria(id,descripcion):
     cursor = conn.cursor()
    # print ("update "+id +" con "+ descripcion)
    # Insertar
-    cursor.execute('''
-        UPDATE categorias
-           SET descripcion = ?
-         WHERE id = ?
-    ''', (descripcion,id))
+    cursor.execute('''UPDATE categorias
+                         SET descripcion = ?
+                       WHERE id = ?
+                   ''', (descripcion,id))
 
     conn.commit()
     conn.close()
@@ -260,11 +263,10 @@ def actualizar_descripcion_categoria(id,descripcion)         :
     cursor = conn.cursor()
  #   print ("update "+id +" con "+ descripcion)
    # Insertar
-    cursor.execute('''
-        UPDATE subcategorias
-           SET descripcion = ?
-         WHERE id = ?
-    ''', (descripcion,id))
+    cursor.execute('''UPDATE subcategorias
+                         SET descripcion = ?
+                       WHERE id = ?
+                   ''', (descripcion,id))
 
     conn.commit()
     conn.close()
@@ -276,11 +278,10 @@ def cambiar_categoria_de_subcategoria(id_subcategoria,id_nueva_categoria):
     cursor = conn.cursor()
   #  print ("update "+id +" con "+ descripcion)
    # Insertar
-    cursor.execute('''
-        UPDATE subcategorias
-           SET id_categoria = ?
-         WHERE id = ?
-    ''', (id_nueva_categoria,id_subcategoria))
+    cursor.execute('''UPDATE subcategorias
+                         SET id_categoria = ?
+                       WHERE id = ?
+                   ''', (id_nueva_categoria,id_subcategoria))
 
     conn.commit()
     conn.close()
@@ -291,11 +292,10 @@ def cambiar_tipo_de_categoria(id_subcategoria,tipo):
     cursor = conn.cursor()
   #  print ("update "+id +" con "+ descripcion)
    # Insertar
-    cursor.execute('''
-        UPDATE categorias
-           SET tipo = ?
-         WHERE id = ?
-    ''', (tipo,id_subcategoria))
+    cursor.execute('''UPDATE categorias
+                         SET tipo = ?
+                       WHERE id = ?
+                   ''', (tipo,id_subcategoria))
 
     conn.commit()
     conn.close()
@@ -308,7 +308,10 @@ def crear_nuevo_medio_pago(tipo,descripcion):
 
     #print ("guradando en db "+descripcion + " cat")
    # Insertar
-    cursor.execute("INSERT INTO medios_pago ( descripcion,tipo,activo) VALUES (?,?,1)", (descripcion,tipo))
+    cursor.execute('''INSERT
+                        INTO medios_pago (descripcion,tipo,activo)
+                      VALUES (?,?,1)
+                   ''', (descripcion,tipo))
 
     conn.commit()
     conn.close()
