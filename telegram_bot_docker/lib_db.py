@@ -210,13 +210,13 @@ def eliminar_categoria(id):
 
 
 #funcion que crea una nueva subcategoria
-def crear_nueva_categoria(tipo,id_categoria,descripcion):
+def crear_nueva_categoria(id_categoria,descripcion):
     conn = sqlite3.connect(DB_NAME)
     cursor = conn.cursor()
 
     #print ("guradando en db "+descripcion + " cat")
    # Insertar
-    cursor.execute("INSERT INTO subcategorias ( descripcion,id_categoria,tipo,estado) VALUES (?,?,?,1)", (descripcion,id_categoria,tipo))
+    cursor.execute("INSERT INTO subcategorias ( descripcion,id_categoria) VALUES (?,?)", (descripcion,id_categoria))
 
     conn.commit()
     conn.close()

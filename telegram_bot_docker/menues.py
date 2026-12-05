@@ -289,7 +289,7 @@ async def menu_editar_subcategorias(update: Update):
 
     user_id = update.from_user.id
 
-    keyboard = [[InlineKeyboardButton('Nueva Subcategoria', callback_data= 'nueva_subcategoria')]]
+    keyboard = [[InlineKeyboardButton('Nueva Subcategoria', callback_data= 'nue_sub')]]
 
 
     # cargo las subcategoria desde la db
@@ -305,7 +305,7 @@ async def menu_editar_subcategorias(update: Update):
 
     for fila in filas:
         descripcion = fila[1] +' ('+ fila[2]+')'
-        id = 'mod_sub_' + repr(fila[0])
+        id = 'mod_sub_' + repr(fila[0])+'_'+fila[1]
        # print(id)
 
         keyboard.append([InlineKeyboardButton(descripcion, callback_data= id)])
@@ -339,7 +339,7 @@ async def menu_cargar_nueva_subcategoria_categoria(update: Update):
     keyboard = []
     for fila in filas:
         descripcion = fila[1]
-        id = datos_categoria +'_'+ repr(fila[0]) + '_desc'
+        id = datos_categoria +'_'+ repr(fila[0]) + '_'+ repr(fila[1]) + '_desc'
       #  print(id)
 
         keyboard.append([InlineKeyboardButton(descripcion, callback_data= id)])
