@@ -365,7 +365,7 @@ async def button_handler(update: Update, context):
         user_states[user_id]['medio_pago'] =partes_medio_pago[2]
         await query.edit_message_text(text=str(user_states[user_id]['importe']) + " pesos en '" + user_states[user_id]['subcategoria']+ "' con '" + user_states[user_id]['medio_pago'] + "'")
 
-        print(str(user_states[user_id]['importe']) + ";" + user_states[user_id]['subcategoria']+ ";" + user_states[user_id]['medio_pago']+ ";" + user_states[user_id]['tipo_categoria'])
+        #print(str(user_states[user_id]['importe']) + ";" + user_states[user_id]['subcategoria']+ ";" + user_states[user_id]['medio_pago']+ ";" + user_states[user_id]['tipo_categoria'])
 
         id_usuario = await id_usuario_db( user_id)
 

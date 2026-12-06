@@ -83,6 +83,7 @@ PANTALLAS:
                                     | Agregar Comentario |
                                     |       Cuotas       |  (si es con tarjeta)
                                     |   Cambiar Fecha    |
+                                    |  Cambiar Usuario   |
                                     |       Volver       |
                                     |      Cancelar      |
                                     |____________________|
@@ -111,10 +112,10 @@ PANTALLAS:
   | |                         |   |--|    Supermercado   |         |-------------------|
   | |                         |   |--|     Alimientos    |         | Ingreso           |
   | |                         |   |--|     Impuestos     |         | Gasto             |
-  | |                         |   |--|         ...       |         | Inversion         |
-  | |                         |   |  |       Volver      |         | Cancelar          |
-  | |                         |   |  |      Cancelar     |         |___________________|
-  | |                         |   |  |___________________|
+  | |                         |   |--|         ...       |         | Transferencia     |
+  | |                         |   |  |       Volver      |         | Inversion         |
+  | |                         |   |  |      Cancelar     |         | Cancelar          |
+  | |                         |   |  |___________________|         |___________________|
   | |                         |   |       ____________________
   | |                         |   -----> | que desea modificar|
   | |                         |          |--------------------|
@@ -126,13 +127,13 @@ PANTALLAS:
   | |                         |          |____________________|      |-------------------|
   | |                         |                                      | Ingreso           |
   | |                         |                                      | Gasto             |
+  | |                         |                                      | Transferencia     |
   | |                         |                                      | Inversion         |
   | |                         |                                      | Cancelar          |
-  | |                         |                                      |___________________|
-  | |                         |       ______________________
+  | |                         |       ______________________         |___________________|
   | |                         -----> |elige la subcategoria |
   | |                                |----------------------|      ___________________
-  | |                                |  Nueva subcategoria  |---> | elegir categoria  |
+  | |                                |  Nueva subcategoria  |---> | elegir categoria  |---> escribir la descripcion de la nueva subcategoria
   | |                             |--|     Cooperativa      |     |-------------------|
   | |                             |--|         VEA          |     |    Supermercado   |
   | |                             |--|        ARBA          |     |     Alimientos    |
@@ -146,8 +147,8 @@ PANTALLAS:
   | |                             |       ____________________
   | |                             -----> | que desea modificar|
   | |                                    |--------------------|
-  | |                                    |     Descripcion    |---> escribir nueva  descripcion de la categoria
-  | |                                    |       Eliminar     |---> elegir categoria a eliminar (solo las que no estan en uso)  | |
+  | |                                    |     Descripcion    |---> escribir nueva descripcion de la subcategoria
+  | |                                    |       Eliminar     |---> eliminar subcategoria (solo las que no estan en uso)  | |
   | |                                    |      Categoria     |---
   | |                                    |        Volver      |  |
   | |                                    |       Cancelar     |  |

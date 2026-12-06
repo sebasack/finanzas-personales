@@ -54,7 +54,7 @@ CREATE TABLE IF NOT EXISTS usuarios (
 -- Crear una tabla para almacenar las medios de pago
 CREATE TABLE IF NOT EXISTS medios_pago (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
-    tipo INTEGER NOT NULL DEFAULT 1,     -- 0=efectivo, 1=debito, 2=credito, 3=inversiones
+    tipo INTEGER NOT NULL DEFAULT 1,     -- 0=efectivo, 1=debito, 2=credito
     descripcion TEXT NOT NULL,
     saldo REAL NOT NULL DEFAULT 0,
     dia_cierre INTEGER,
