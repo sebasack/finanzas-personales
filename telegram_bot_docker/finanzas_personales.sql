@@ -1,12 +1,16 @@
 
 /*
--- ┼ DISEÑO ┼
+   ┌──────┬──────┐
+   │ ┌────┴────┐ │
+-- ├─┼ DISEÑO  ┼─┤
+   │ └────┬────┘ │
+   └──────┴──────┘
 
     ┌─────────────┐            ┌──────────────────────┐           ┌───────────┐
     │ medios_pago │            │ medios_pago_usuarios │           │ usuarios  │
     ├─────────────┤            ├──────────────────────┤           ├───────────┤
-┌──>│ id          │<──────────<│ id_medio_pago        │     ┌────>│ id        │<──┐
-│   │ tipo        │            │ id_usuario           │>────┘     │ nombre    │   │
+┌──>│ id          │<───────────│ id_medio_pago        │     ┌────>│ id        │<──┐
+│   │ tipo        │            │ id_usuario           │─────┘     │ nombre    │   │
 │   │ descripcion │            ╰──────────────────────╯           │ user_id   │   │
 │   │ saldo       │                                               │ nivel     │   │
 │   │ dia_cierre  │                                               │ estado    │   │
@@ -17,9 +21,9 @@
 │                              │ operaciones     │                                │
 │                              ├─────────────────┤                                │
 │                              │ id              │                                │
-│                              │ id_usuario      │>───────────────────────────────┘
-└─────────────────────────────<│ id_medio_pago   │
-                               │ id_subcategoria │>───┐
+│                              │ id_usuario      │────────────────────────────────┘
+└──────────────────────────────│ id_medio_pago   │
+                               │ id_subcategoria │────┐
                                │ fecha           │    │
                                │ importe         │    │
                                │ comentario      │    │
@@ -29,7 +33,7 @@
     │ categorias  │            │ subcategorias │      │
     ├─────────────┤            ├───────────────┤      │
     │ id          │<─────┐     │ id            │<─────┘
-    │ descripcion │      ╰────<│ id_categoria  │
+    │ descripcion │      ╰─────│ id_categoria  │
     │ tipo        │            │ descripcion   │
     ╰─────────────╯            │ estado        │
                                ╰───────────────╯

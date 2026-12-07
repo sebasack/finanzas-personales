@@ -1,41 +1,54 @@
-# finanzas-personales
+# finanzaspersonales
 
 opciones de otro bot:
 
--   /open - iniciar la aplicación;
--   Estadísticas o /stats - muestra tus gastos;
--   Eliminar o /delete - eliminar tu último registro;
--   Historial o /list - obtienes la lista de todos los registros;
--   Exportar o /export - descargas el historial en formato CSV;
--   Cancelar o /cancel - cancelar la operación actual;
--   Ajustes o /settings - configuración del bot;
--   Establecer moneda o /set_currency - establecer la moneda principal;
--   Establecer idioma o /set_lang - cambiar el idioma;
--   Suscripción o /subscription - obtenga información sobre las funcionalidades de pago;
--   Ayuda o /help - obtén esta información de ayuda.
--   Listar categorías o /list_categories
--   Añadir categoría o /add_category
--   Editar categoría o /edit_category
--   Eliminar categoría o /delete_category
+   /open  iniciar la aplicación;
+   Estadísticas o /stats  muestra tus gastos;
+   Eliminar o /delete  eliminar tu último registro;
+   Historial o /list  obtienes la lista de todos los registros;
+   Exportar o /export  descargas el historial en formato CSV;
+   Cancelar o /cancel  cancelar la operación actual;
+   Ajustes o /settings  configuración del bot;
+   Establecer moneda o /set─currency  establecer la moneda principal;
+   Establecer idioma o /set─lang  cambiar el idioma;
+   Suscripción o /subscription  obtenga información sobre las funcionalidades de pago;
+   Ayuda o /help  obtén esta información de ayuda.
+   Listar categorías o /list─categories
+   Añadir categoría o /add─category
+   Editar categoría o /edit─category
+   Eliminar categoría o /delete─category
 
----
+───
 
 menues:
-menu - Menu
-saldos - Saldos
-operaciones - Operaciones
-categorias - Categorias
-subcategorias - Subcategorias
-medios_pago - Medios de Pago
-usurios - Usuarios
+menu  Menu
+saldos  Saldos
+operaciones  Operaciones
+categorias  Categorias
+subcategorias  Subcategorias
+medios─pago  Medios de Pago
+usurios  Usuarios
 
 
 
-importe -> Categoria -> Subcategoria -> MEDIO DE PAGO |-> efectivo
-                                                      |-> cuenta DNI
-                                                      |-> bapro
-                                                      |-> mercado pago
-                                                      |-> tarjeta -> cuotas
+/*
+   ┌──────┬──────┐
+   │ ┌────┴────┐ │
+-- ├─┼ DISEÑO  ┼─┤
+   │ └────┬────┘ │
+   └──────┴──────┘
+
+
+importe ──> Categoria ──> Subcategoria ──> MEDIO DE PAGO ───┬──> efectivo
+                                                            ├──> cuenta DNI
+                                                            ├──> bapro
+                                                            ├──> mercado pago
+                                                            └──> tarjeta ──────> cuotas
+
+
+
+
+
 
 PANTALLAS:
 
@@ -46,201 +59,201 @@ PANTALLAS:
         1200.00
 
             Ingresar categoria (ordenadas de mas usado a menos usado por el usuario)
-             ___________________
-            |     Impuestos     |
-            |    supermercado   |
-            |     educacion     |
-            |       otros       |
-            |        ...        |
-            |      Cancelar     |
-            |___________________|
+            ┌───────────────────┐
+            │     Impuestos     │
+            │    supermercado   │
+            │     educacion     │
+            │       otros       │
+            │        ...        │
+            │      Cancelar     │
+            └───────────────────┘
 
                     Ingresar subcategoria  (ordenadas de mas usado a menos usado por el usuario)
-                     ___________________
-                    |    Cooperativa    |
-                    |       Franco      |
-                    |     Chango mas    |
-                    |        VEA        |
-                    |        ...        |
-                    |   Nueva operacion |
-                    | Cambiar categoria |
-                    |      Cancelar     |
-                    |___________________|
+                    ┌───────────────────┐
+                    │    Cooperativa    │
+                    │       Franco      │
+                    │     Chango mas    │
+                    │        VEA        │
+                    │        ...        │
+                    │   Nueva operacion │
+                    │ Cambiar categoria │
+                    │      Cancelar     │
+                    └───────────────────┘
 
                             ingresar medio de pago (muestra los medios de pago asociados a la subcategoria y al usuario, ordenados por uso)
-                             _____________________
-                            |       Efectivo      |
-                            |        BAPRO        |
-                            |          MP         |
-                            |         ...         |
-                            | Cambiar subcategoria|
-                            |       Cancelar      |
-                            |_____________________|
+                            ┌─────────────────────┐
+                            │       Efectivo      │
+                            │        BAPRO        │
+                            │          MP         │
+                            │         ...         │
+                            │ Cambiar subcategoria│
+                            │       Cancelar      │
+                            └─────────────────────┘
 
                                     ingresar datos extras
-                                     ____________________
-                                    |      GUARDAR       |
-                                    | Agregar Comentario |
-                                    |       Cuotas       |  (si es con tarjeta)
-                                    |   Cambiar Fecha    |
-                                    |  Cambiar Usuario   |
-                                    |       Volver       |
-                                    |      Cancelar      |
-                                    |____________________|
+                                    ┌────────────────────┐
+                                    │      GUARDAR       │
+                                    │ Agregar Comentario │
+                                    │       Cuotas       │  (si es con tarjeta)
+                                    │   Cambiar Fecha    │
+                                    │  Cambiar Usuario   │
+                                    │       Volver       │
+                                    │      Cancelar      │
+                                    └────────────────────┘
 
 
-    MENU
-     ___________________
-    |      Saldos       |----------> muestra saldos
-    |   operaciones     |----------> muestra operaciones
-  --|  Configuraciones  |
-  | |       Salir       |
-  | |___________________|
-  |
-  |      ___________________
-  ----> |  configuraciones  |
-        |-------------------|
-        |    Categorias     |---
-        |   subcategorias   |-- |
-  ------|  Medios de pago   | | |
-  | ----|     usuarios      | | |
-  | |   |      Salir        | | |
-  | |   |___________________| | |     ___________________
-  | |                         | ---> |elige la categoria |
-  | |                         |      |-------------------|          ___________________
-  | |                         |      |  Nueva categoria  |-------> | elegir tipo       |---> escribir la descripcion de la nueva categoria
-  | |                         |   |--|    Supermercado   |         |-------------------|
-  | |                         |   |--|     Alimientos    |         | Ingreso           |
-  | |                         |   |--|     Impuestos     |         | Gasto             |
-  | |                         |   |--|         ...       |         | Transferencia     |
-  | |                         |   |  |       Volver      |         | Inversion         |
-  | |                         |   |  |      Cancelar     |         | Cancelar          |
-  | |                         |   |  |___________________|         |___________________|
-  | |                         |   |       ____________________
-  | |                         |   -----> | que desea modificar|
-  | |                         |          |--------------------|
-  | |                         |          |     Descripcion    |---> escribir nueva  descripcion de la categoria
-  | |                         |          |       Eliminar     |---> elegir categoria a eliminar (solo las que no estan en uso)
-  | |                         |          |         Tipo       |---
-  | |                         |          |        Volver      |  |    ___________________
-  | |                         |          |       Cancelar     |  --> | elegir tipo       |
-  | |                         |          |____________________|      |-------------------|
-  | |                         |                                      | Ingreso           |
-  | |                         |                                      | Gasto             |
-  | |                         |                                      | Transferencia     |
-  | |                         |                                      | Inversion         |
-  | |                         |                                      | Cancelar          |
-  | |                         |       ______________________         |___________________|
-  | |                         -----> |elige la subcategoria |
-  | |                                |----------------------|      ___________________
-  | |                                |  Nueva subcategoria  |---> | elegir categoria  |---> escribir la descripcion de la nueva subcategoria
-  | |                             |--|     Cooperativa      |     |-------------------|
-  | |                             |--|         VEA          |     |    Supermercado   |
-  | |                             |--|        ARBA          |     |     Alimientos    |
-  | |                             |--|         ...          |     |        ...        |
-  | |                             |  |       Volver         |     |       Volver      |
-  | |                             |  |      Cancelar        |     |      Cancelar     |
-  | |                             |  |______________________|     |___________________|
-  | |                             |
-  | |                             |
-  | |                             |
-  | |                             |       ____________________
-  | |                             -----> | que desea modificar|
-  | |                                    |--------------------|
-  | |                                    |     Descripcion    |---> escribir nueva descripcion de la subcategoria
-  | |                                    |       Eliminar     |---> eliminar subcategoria (solo las que no estan en uso)  | |
-  | |                                    |      Categoria     |---
-  | |                                    |        Volver      |  |
-  | |                                    |       Cancelar     |  |
-  | |                                    |____________________|  |     ___________________
-  | |                                                            ---> |elije categoria    |
-  | |                                                                 |-------------------|
-  | |                                                                 |   Supermercado    |
-  | |                                                                 |    Alimientos     |
-  | |                                                                 |        ...        |
-  | |                                                                 |       Volver      |
-  | |                                                                 |      Cancelar     |
-  | |                                                                 |___________________|
-  | |                ___________________
-  | --------------->| usuarios          |
-  |                 |-------------------|
-  |                 |   Nuevo usuario   |---
-  |             |---|     Usuario 1     |  |
-  |             |---|     Usuario 2     |  |
-  |             |---|        ...        |  |
-  |             |   |      Cancelar     |  |
-  |             |   |___________________|  |
-  |             |                          |     ___________________
-  |             |                          ---> | nivel de usuario  |
-  |             |                               |-------------------|
-  |             |                               | 0 admin           |---|
-  |             |                               | 1 configuraciones |---|---> ingresa nombre de usuario
-  |             |                               | 2 solo operaciones|---|
-  |             |                               |      Cancelar     |
-  |             |                               |___________________|
-  |             |       ____________________
-  |             -----> | que desea modificar|
-  |                    |--------------------|
-  |                    |       Nombre       |---> escribir nueva  descripcion de la categoria
-  |                    |       user_id      |---> elegir nuevo user_id       _____________________
-  |                    | Agregar medio pago |-----------------------------> | medios de pago disp |
-  |                 ---| Quitar medio pago  |                               |---------------------|
-  |                 |  |       Nivel        |---                            | credito             |
-  |                 |  |       Cancelar     |  |                            | debito              |
-  |                 |  |____________________|  |     ___________________    | cancelar            |
-  |                 |                          ---> | nivel de usuario  |   |_____________________|
-  |                 |                               |-------------------|
-  |                 |    _____________________      | 0 admin           |
-  |                 --->| medios de pago asig |     | 1 configuraciones |
-  |                     |---------------------|     | 2 solo operaciones|
-  |                     | debito              |     |      Cancelar     |
-  |                     | cancelar            |     |___________________|
-  |                     |_____________________|
-  |      ___________________
-  ----> | Medios de pago    |
-        |-------------------|
-        |    Nuevo Medio    |---
-    |---|      Efectivo     |  |
-    |---|       Debito      |  |
-    |---|      Credito      |  |
-    |---|        ...        |  |
-    |   |      Cancelar     |  |
-    |   |___________________|  |     ________________
-    |                          ---> | Tipo de medio  |
-    |                               |----------------|
-    |                               | Efectivo       |---|
-    |                               | debito         |---|---> cargar descripcion
-    |                               | credito        |---|
-    |                               |________________|
-    |     _________________
-    ---> | Modificar medio |
-         |-----------------|
-         | Descripcion     |---> carga descripcion      ________________
-         | tipo            |-------------------------> | Tipo de medio  |
-         | saldo actual    |---> cambia el saldo       |----------------|
-         | dia cierre      |---> carga dia cierre      | Efectivo       |
-         | dia_pago        |---> carga dia pago        | debito         |
-         | desactivar      |---> desactivo o reactiva  | credito        |
-         | cancelar        |                           |________________|
-         |_________________|
+     MENU
+     ┌───────────────────┐
+     │      Saldos       │──────────> muestra saldos
+     │   operaciones     │──────────> muestra operaciones
+  ┌──│  Configuraciones  │
+  │  │       Salir       │
+  │  └───────────────────┘
+  │
+  │     ┌───────────────────┐
+  └────>│  configuraciones  │
+        │───────────────────│
+        │    Categorias     │───┐
+        │   subcategorias   │─┐ │
+  ┌─────│  Medios de pago   │ │ │
+  │ ┌───│     usuarios      │ │ │
+  │ │   │      Salir        │ │ │
+  │ │   └───────────────────┘ │ │
+  │ │                         │ │    ┌───────────────────┐
+  │ │                         │ └───>│elige la categoria │
+  │ │                         │      │───────────────────│         ┌───────────────────┐
+  │ │                         │      │  Nueva categoria  │────────>│ elegir tipo       │───> escribir la descripcion de la nueva categoria
+  │ │                         │   ┌──│    Supermercado   │         │───────────────────│
+  │ │                         │   ├──│     Alimientos    │         │ Ingreso           │
+  │ │                         │   ├──│     Impuestos     │         │ Gasto             │
+  │ │                         │   ├──│         ...       │         │ Transferencia     │
+  │ │                         │   │  │       Volver      │         │ Inversion         │
+  │ │                         │   │  │      Cancelar     │         │ Cancelar          │
+  │ │                         │   │  └───────────────────┘         └───────────────────┘
+  │ │                         │   │      ┌────────────────────┐
+  │ │                         │   └─────>│ que desea modificar│
+  │ │                         │          │────────────────────│
+  │ │                         │          │     Descripcion    │───> escribir nueva  descripcion de la categoria
+  │ │                         │          │       Eliminar     │───> elegir categoria a eliminar (solo las que no estan en uso)
+  │ │                         │          │         Tipo       │──┐
+  │ │                         │          │        Volver      │  │   ┌───────────────────┐
+  │ │                         │          │       Cancelar     │  └──>│ elegir tipo       │
+  │ │                         │          └────────────────────┘      │───────────────────│
+  │ │                         │                                      │ Ingreso           │
+  │ │                         │                                      │ Gasto             │
+  │ │                         │                                      │ Transferencia     │
+  │ │                         │                                      │ Inversion         │
+  │ │                         │                                      │ Cancelar          │
+  │ │                         │                                      └───────────────────┘
+  │ │                         │      ┌──────────────────────┐
+  │ │                         └─────>│elige la subcategoria │
+  │ │                                │──────────────────────│     ┌───────────────────┐
+  │ │                                │  Nueva subcategoria  │────>│ elegir categoria  │───> escribir la descripcion de la nueva subcategoria
+  │ │                             ┌──│     Cooperativa      │     │───────────────────│
+  │ │                             ├──│         VEA          │     │    Supermercado   │
+  │ │                             ├──│        ARBA          │     │     Alimientos    │
+  │ │                             ├──│         ...          │     │        ...        │
+  │ │                             │  │       Volver         │     │       Volver      │
+  │ │                             │  │      Cancelar        │     │      Cancelar     │
+  │ │                             │  └──────────────────────┘     └───────────────────┘
+  │ │                             │      ┌────────────────────┐
+  │ │                             └────> │ que desea modificar│
+  │ │                                    │────────────────────│
+  │ │                                    │     Descripcion    │───> escribir nueva descripcion de la subcategoria
+  │ │                                    │       Eliminar     │───> eliminar subcategoria (solo las que no estan en uso)  │ │
+  │ │                                    │      Categoria     │──┐
+  │ │                                    │        Volver      │  │
+  │ │                                    │       Cancelar     │  │
+  │ │                                    └────────────────────┘  │
+  │ │                                                            │    ┌───────────────────┐
+  │ │                                                            └───>│elije categoria    │
+  │ │                                                                 │───────────────────│
+  │ │                                                                 │   Supermercado    │
+  │ │                                                                 │    Alimientos     │
+  │ │                                                                 │        ...        │
+  │ │                                                                 │       Volver      │
+  │ │                                                                 │      Cancelar     │
+  │ │                                                                 └───────────────────┘
+  │ │               ┌───────────────────┐
+  │ └──────────────>│ usuarios          │
+  │                 │───────────────────│
+  │                 │   Nuevo usuario   │──┐
+  │             ┌───│     Usuario 1     │  │
+  │             ├───│     Usuario 2     │  │
+  │             ├───│        ...        │  │
+  │             │   │      Cancelar     │  │
+  │             │   └───────────────────┘  │
+  │             │                          │    ┌───────────────────┐
+  │             │                          └───>│ nivel de usuario  │
+  │             │                               │───────────────────│
+  │             │                               │ 0 admin           │───┐
+  │             │                               │ 1 configuraciones │───┼───> ingresa nombre de usuario
+  │             │                               │ 2 solo operaciones│───┘
+  │             │                               │      Cancelar     │
+  │             │                               └───────────────────┘
+  │             │      ┌────────────────────┐
+  │             ─────> │ que desea modificar│
+  │                    │────────────────────│
+  │                    │       Nombre       │───> escribir nueva  descripcion de la categoria
+  │                    │       user─id      │───> elegir nuevo user─id      ┌─────────────────────┐
+  │                    │ Agregar medio pago │──────────────────────────────>│ medios de pago disp │
+  │                 ┌──│ Quitar medio pago  │                               │─────────────────────│
+  │                 │  │       Nivel        │──┐                            │ credito             │
+  │                 │  │       Cancelar     │  │                            │ debito              │
+  │                 │  └────────────────────┘  │    ┌───────────────────┐   │ cancelar            │
+  │                 │                          └───>│ nivel de usuario  │   └─────────────────────┘
+  │                 │                               │───────────────────│
+  │                 │   ┌─────────────────────┐     │ 0 admin           │
+  │                 └──>│ medios de pago asig │     │ 1 configuraciones │
+  │                     │─────────────────────│     │ 2 solo operaciones│
+  │                     │ debito              │     │      Cancelar     │
+  │                     │ cancelar            │     └───────────────────┘
+  │                     └─────────────────────┘
+  │     ┌───────────────────┐
+  └───> │ Medios de pago    │
+        │───────────────────│
+        │    Nuevo Medio    │──┐
+    ┌───│      Efectivo     │  │
+    ├───│       Debito      │  │
+    ├───│      Credito      │  │
+    ├───│        ...        │  │
+    │   │      Cancelar     │  │
+    │   └───────────────────┘  │    ┌────────────────┐
+    │                          └───>│ Tipo de medio  │
+    │                               │────────────────│
+    │                               │ Efectivo       │───┐
+    │                               │ debito         │───┼───> cargar descripcion
+    │                               │ credito        │───┘
+    │                               └────────────────┘
+    │    ┌─────────────────┐
+    └───>│ Modificar medio │
+         │─────────────────│
+         │ Descripcion     │───> carga descripcion       ┌────────────────┐
+         │ tipo            │────────────────────────────>│ Tipo de medio  │
+         │ saldo actual    │───> cambia el saldo         │────────────────│
+         │ dia cierre      │───> carga dia cierre        │ Efectivo       │
+         │ dia─pago        │───> carga dia pago          │ debito         │
+         │ desactivar      │───> desactivo o reactiva    │ credito        │
+         │ cancelar        │                             └────────────────┘
+         └─────────────────┘
 
 
 
      Saldos
-             ____________________________
-            | Saldos:                    |
-            | Efectivo           6464,22 |
-            | BAPRO             64646,58 |
-            | MP SEBA            9598,33 |
-            | MP fer             4535,33 |
-            |                   74548,64 |
-            |____________________________|
-            | Creditos:                  |
-            | VISA Credi(12/08) -9024,23 |
-            | VISA Credi(12/09) -3024,23 |
-            | VISA MP(20/08)    -3034,33 |
-            |                   -4548,64 |
-            |____________________________|
-            |    Exportar informacion    |
-            |____________________________|
+            ┌────────────────────────────┐
+            │ Saldos:                    │
+            │ Efectivo           6464,22 │
+            │ BAPRO             64646,58 │
+            │ MP SEBA            9598,33 │
+            │ MP fer             4535,33 │
+            │                   74548,64 │
+            │────────────────────────────│
+            │ Creditos:                  │
+            │ VISA Credi(12/08)  9024,23 │
+            │ VISA Credi(12/09)  3024,23 │
+            │ VISA MP(20/08)     3034,33 │
+            │                    4548,64 │
+            │────────────────────────────│
+            │    Exportar informacion    │
+            └────────────────────────────┘
 
