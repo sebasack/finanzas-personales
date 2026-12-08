@@ -57,8 +57,10 @@ PANTALLAS:
     ingresa un numero:
 
         1200.00
+           │
+           v
 
-            Ingresar categoria (ordenadas de mas usado a menos usado por el usuario)
+           Ingresar categoria (ordenadas de mas usado a menos usado por el usuario)
             ┌───────────────────┐
             │     Impuestos     │
             │    supermercado   │
@@ -67,6 +69,8 @@ PANTALLAS:
             │        ...        │
             │      Cancelar     │
             └───────────────────┘
+                     │
+                     v
 
                     Ingresar subcategoria  (ordenadas de mas usado a menos usado por el usuario)
                     ┌───────────────────┐
@@ -75,35 +79,42 @@ PANTALLAS:
                     │     Chango mas    │
                     │        VEA        │
                     │        ...        │
-                    │   Nueva operacion │
                     │ Cambiar categoria │
                     │      Cancelar     │
                     └───────────────────┘
+                             │
+                             v
 
-                            ingresar medio de pago (muestra los medios de pago asociados a la subcategoria y al usuario, ordenados por uso)
-                            ┌─────────────────────┐
-                            │       Efectivo      │
-                            │        BAPRO        │
-                            │          MP         │
-                            │         ...         │
-                            │ Cambiar subcategoria│
-                            │       Cancelar      │
-                            └─────────────────────┘
+                            ingresar medio de pago (muestra los medios de pago asociados al usuario, ordenados por uso)
+                            ┌─────────────────────┐         ┌────────────┐         ┌─────────────────────┐
+                            │       Efectivo      │   ┌───> │ Juan       │───┐     │       Efectivo      │
+                            │        BAPRO        │   │     │ Pedro      │───┼───> │        BAPRO        │
+                            │          MP         │   │     │ Maria      │───┘     │          MP         │
+                            │         ...         │   │     │ ...        │         │         ...         │
+                            │  Cambiar Usuario    │───┘     │ Cancelar   │         │       Cancelar      │
+                            │ Cambiar subcategoria│         └────────────┘         └─────────────────────┘
+                            │       Cancelar      │                                           │
+                            └─────────────────────┘                                           │
+                                   ^    │                                                     │
+                                   │    └────────────────────────┬────────────────────────────┘
+                                   │                             │
+                                   │                             v
+                                   │                  ingresar datos extras
+                                   │                  ┌────────────────────┐
+                                   │                  │      GUARDAR       │
+                                   │                  │ Agregar Comentario │
+                                   │                  │       Cuotas       │  (si es con tarjeta)
+                                   │                  │   Cambiar Fecha    │
+                                   └──────────────────│       Volver       │
+                                                      │      Cancelar      │
+                                                      └────────────────────┘
 
-                                    ingresar datos extras
-                                    ┌────────────────────┐
-                                    │      GUARDAR       │
-                                    │ Agregar Comentario │
-                                    │       Cuotas       │  (si es con tarjeta)
-                                    │   Cambiar Fecha    │
-                                    │  Cambiar Usuario   │
-                                    │       Volver       │
-                                    │      Cancelar      │
-                                    └────────────────────┘
 
 
-     MENU
+
      ┌───────────────────┐
+     │ Menu              │
+     │-------------------│
      │      Saldos       │──────────> muestra saldos
      │   operaciones     │──────────> muestra operaciones
   ┌──│  Configuraciones  │
@@ -156,24 +167,24 @@ PANTALLAS:
   │ │                             │  │       Volver         │     │       Volver      │
   │ │                             │  │      Cancelar        │     │      Cancelar     │
   │ │                             │  └──────────────────────┘     └───────────────────┘
-  │ │                             │      ┌────────────────────┐
-  │ │                             └────> │ que desea modificar│
-  │ │                                    │────────────────────│
-  │ │                                    │     Descripcion    │───> escribir nueva descripcion de la subcategoria
-  │ │                                    │       Eliminar     │───> eliminar subcategoria (solo las que no estan en uso)  │ │
-  │ │                                    │      Categoria     │──┐
-  │ │                                    │        Volver      │  │
-  │ │                                    │       Cancelar     │  │
-  │ │                                    └────────────────────┘  │
-  │ │                                                            │    ┌───────────────────┐
-  │ │                                                            └───>│elije categoria    │
-  │ │                                                                 │───────────────────│
-  │ │                                                                 │   Supermercado    │
-  │ │                                                                 │    Alimientos     │
-  │ │                                                                 │        ...        │
-  │ │                                                                 │       Volver      │
-  │ │                                                                 │      Cancelar     │
-  │ │                                                                 └───────────────────┘
+  │ │                             │      ┌─────────────────────┐
+  │ │                             └────> │ que desea modificar │
+  │ │                                    │─────────────────────│
+  │ │                                    │     Descripcion     │───> escribir nueva descripcion de la subcategoria
+  │ │                                    │       Eliminar      │───> eliminar subcategoria (solo las que no estan en uso)  │ │
+  │ │                                    │      Categoria      │──┐
+  │ │                                    │        Volver       │  │
+  │ │                                    │       Cancelar      │  │
+  │ │                                    └─────────────────────┘  │
+  │ │                                                             │    ┌───────────────────┐
+  │ │                                                             └───>│ elije categoria   │
+  │ │                                                                  │───────────────────│
+  │ │                                                                  │   Supermercado    │
+  │ │                                                                  │    Alimientos     │
+  │ │                                                                  │        ...        │
+  │ │                                                                  │       Volver      │
+  │ │                                                                  │      Cancelar     │
+  │ │                                                                  └───────────────────┘
   │ │               ┌───────────────────┐
   │ └──────────────>│ usuarios          │
   │                 │───────────────────│
@@ -191,24 +202,27 @@ PANTALLAS:
   │             │                               │ 2 solo operaciones│───┘
   │             │                               │      Cancelar     │
   │             │                               └───────────────────┘
-  │             │      ┌────────────────────┐
-  │             ─────> │ que desea modificar│
-  │                    │────────────────────│
-  │                    │       Nombre       │───> escribir nueva  descripcion de la categoria
-  │                    │       user─id      │───> elegir nuevo user─id      ┌─────────────────────┐
-  │                    │ Agregar medio pago │──────────────────────────────>│ medios de pago disp │
-  │                 ┌──│ Quitar medio pago  │                               │─────────────────────│
-  │                 │  │       Nivel        │──┐                            │ credito             │
-  │                 │  │       Cancelar     │  │                            │ debito              │
-  │                 │  └────────────────────┘  │    ┌───────────────────┐   │ cancelar            │
-  │                 │                          └───>│ nivel de usuario  │   └─────────────────────┘
-  │                 │                               │───────────────────│
-  │                 │   ┌─────────────────────┐     │ 0 admin           │
-  │                 └──>│ medios de pago asig │     │ 1 configuraciones │
-  │                     │─────────────────────│     │ 2 solo operaciones│
-  │                     │ debito              │     │      Cancelar     │
-  │                     │ cancelar            │     └───────────────────┘
+  │             │      ┌─────────────────────┐
+  │             └─────>│ que desea modificar │
+  │                    │─────────────────────│
+  │                    │       Nombre        │───> escribir nueva  descripcion de la categoria
+  │                    │       user id       │───> elegir nuevo user─id      ┌─────────────────────┐
+  │                    │ Agregar medio pago  │──────────────────────────────>│ medios de pago disp │
+  │                 ┌──│ Quitar medio pago   │                               │─────────────────────│
+  │                 │  │       Nivel         │──┐                            │ credito             │
+  │                 │  │      Cancelar       │  │                            │ debito              │
+  │                 │  └─────────────────────┘  │    ┌───────────────────┐   │ ...                 │
+  │                 │                           └───>│ nivel de usuario  │   │ cancelar            │
+  │                 │                                │───────────────────│   └─────────────────────┘
+  │                 │   ┌─────────────────────┐      │ 0 admin           │
+  │                 └──>│ medios de pago asig │      │ 1 configuraciones │
+  │                     │─────────────────────│      │ 2 solo operaciones│
+  │                     │ debito              │      │      Cancelar     │
+  │                     │ credito             │      └───────────────────┘
+  │                     │ ...                 │
+  │                     │ cancelar            │
   │                     └─────────────────────┘
+  │
   │     ┌───────────────────┐
   └───> │ Medios de pago    │
         │───────────────────│
@@ -232,7 +246,7 @@ PANTALLAS:
          │ tipo            │────────────────────────────>│ Tipo de medio  │
          │ saldo actual    │───> cambia el saldo         │────────────────│
          │ dia cierre      │───> carga dia cierre        │ Efectivo       │
-         │ dia─pago        │───> carga dia pago          │ debito         │
+         │ dia pago        │───> carga dia pago          │ debito         │
          │ desactivar      │───> desactivo o reactiva    │ credito        │
          │ cancelar        │                             └────────────────┘
          └─────────────────┘

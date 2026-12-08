@@ -6,6 +6,7 @@ from menues import * #Importamos todas las funciones de menues
 import os
 import re
 import html
+from pprint import pprint
 from dotenv import load_dotenv
 
 # Cargar las variables de entorno desde el archivo .env
@@ -113,6 +114,7 @@ async def process_message(update: Update, context):
     chat_id = update.message.chat_id
 
 
+
     await id_usuario_db(user_id)
 
     text = update.message.text
@@ -125,8 +127,14 @@ async def process_message(update: Update, context):
     else:
          print ('USERID NO DEFINIDO')
 
+
+    print("_____________________________ process_message _____________________________")
+    print('UPDATE:')
+    pprint(update)
+
     print ('TEXTO INGRESADO:' + text)
-    print ( user_states)
+    print('user_states:')
+    pprint ( user_states)
 
     # elimino espacios dobles
     temp = text.split(" ")
@@ -134,6 +142,8 @@ async def process_message(update: Update, context):
 
     # quito espacios al principio y al final
     text = text.strip()
+
+
 
 
     if estado.startswith( 'nueva_categoria'):
@@ -330,6 +340,15 @@ async def button_handler(update: Update, context):
     id_usuario = await id_usuario_db(user_id)
 
 
+
+    print("_____________________________ button_handler _____________________________")
+
+    print('UPDATE:')
+    pprint(update)
+
+    print('user_states:')
+    pprint(user_states)
+
    # print( user_states[user_id] )
 
     if option == 'mostrar_db':
@@ -481,7 +500,7 @@ async def button_handler(update: Update, context):
        # descripcion_categoria = option.split('_')[3]
         await query.edit_message_text("Ingrese el nombre de la nueva subcategoria:")
 
-   
+
     elif option.startswith( 'mod_sub_') and option.endswith( '_desc'):
         user_states[user_id] ={"estado":option}
 
