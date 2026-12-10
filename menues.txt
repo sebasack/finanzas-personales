@@ -87,10 +87,10 @@ PANTALLAS:
 
                             ingresar medio de pago (muestra los medios de pago asociados al usuario, ordenados por uso)
                             ┌─────────────────────┐         ┌────────────┐         ┌─────────────────────┐
-                            │       Efectivo      │   ┌───> │ Juan       │───┐     │       Efectivo      │
-                            │        BAPRO        │   │     │ Pedro      │───┼───> │        BAPRO        │
-                            │          MP         │   │     │ Maria      │───┘     │          MP         │
-                            │         ...         │   │     │ ...        │         │         ...         │
+                            │       Efectivo      │   ┌───> │ Juan       │───┬───> │       Efectivo      │
+                            │        BAPRO        │   │     │ Pedro      │───┤     │        BAPRO        │
+                            │          MP         │   │     │ Maria      │───┤     │          MP         │
+                            │         ...         │   │     │ ...        │───┘     │         ...         │
                             │  Cambiar Usuario    │───┘     │ Cancelar   │         │       Cancelar      │
                             │ Cambiar subcategoria│         └────────────┘         └─────────────────────┘
                             │       Cancelar      │                                           │

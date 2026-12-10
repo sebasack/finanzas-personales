@@ -39,7 +39,7 @@ def init_db():
 
 
 # Función que muestra el contenido de la base de datos
-def select_sql(sql):
+async def select_sql(sql):
     conn = sqlite3.connect(DB_NAME)
     cursor = conn.cursor()
 
@@ -70,7 +70,8 @@ def insert_sql(tabla,campos,valores):
         separador=', '
 
     sql="INSERT INTO " + tabla + " ("+campos_sql+")  VALUES ("+values_sql+")"
-
+    #print("sql insert "+sql)
+    #print(valores)
     try:
         # Insertar el mensaje en la tabla
         cursor.execute(sql,valores)
@@ -156,70 +157,6 @@ def delete_sql(tabla,condicion):
 ##########################################################################################
 ##########################################################################################
 
-# Función que muestra el contenido de la base de datos
-async def consulta_sql(sql):
-    conn = sqlite3.connect(DB_NAME)
-    cursor = conn.cursor()
-
-    cursor.execute(sql)
-
-    resultado = cursor.fetchall()
-    conn.close()
-
-    return resultado
-
-# Función que guarda los mensajes en la base de datos
-def guardar_operacion(id_usuario,  importe, id_subcategoria, id_medio_pago):
-    conn = sqlite3.connect(DB_NAME)
-    cursor = conn.cursor()
-
-
-   # print("chat:",chat_id," id_usuario: ",id_usuario," importe: " , importe, " subcategoria:",subcategoria," fecha: ",str(fecha)," id_medio_pago:",id_medio_pago)
-
-   # Insertar el mensaje en la tabla
-    cursor.execute('''INSERT INTO operaciones (id_usuario, id_subcategoria, importe,id_medio_pago)
-                      VALUES (?, ?, ?, ?)
-                   ''', (id_usuario, id_subcategoria, importe, id_medio_pago))
-
-    conn.commit()
-    conn.close()
-
-# Función que guarda nueva categoria
-def guardar_nueva_categoria(descripcion):
-    conn = sqlite3.connect(DB_NAME)
-    cursor = conn.cursor()
-
-    #print ("guradando en db "+descripcion + " cat")
-   # Insertar
-    cursor.execute("INSERT INTO categorias ( descripcion) VALUES (?)", (descripcion,))
-
-    conn.commit()
-    conn.close()
-
-#funcion que elimina una categoria
-def eliminar_categoria(id):
-    conn = sqlite3.connect(DB_NAME)
-    cursor = conn.cursor()
-
-    #print ("guradando en db "+descripcion + " cat")
-   # eliminar
-    cursor.execute("DELETE FROM categorias WHERE id =?", (id,))
-
-    conn.commit()
-    conn.close()
-
-
-#funcion que crea una nueva subcategoria
-def crear_nueva_categoria(id_categoria,descripcion):
-    conn = sqlite3.connect(DB_NAME)
-    cursor = conn.cursor()
-
-    #print ("guradando en db "+descripcion + " cat")
-   # Insertar
-    cursor.execute("INSERT INTO subcategorias ( descripcion,id_categoria) VALUES (?,?)", (descripcion,id_categoria))
-
-    conn.commit()
-    conn.close()
 
 
 
@@ -243,33 +180,7 @@ def actualizar_saldos(id_medio_pago,importe,tipo_categoria):
     conn.commit()
     conn.close()
 
-def actualizar_descripcion_categoria(id,descripcion):
 
-    conn = sqlite3.connect(DB_NAME)
-    cursor = conn.cursor()
-   # print ("update "+id +" con "+ descripcion)
-   # Insertar
-    cursor.execute('''UPDATE categorias
-                         SET descripcion = ?
-                       WHERE id = ?
-                   ''', (descripcion,id))
-
-    conn.commit()
-    conn.close()
-
-def actualizar_descripcion_categoria(id,descripcion)         :
-
-    conn = sqlite3.connect(DB_NAME)
-    cursor = conn.cursor()
- #   print ("update "+id +" con "+ descripcion)
-   # Insertar
-    cursor.execute('''UPDATE subcategorias
-                         SET descripcion = ?
-                       WHERE id = ?
-                   ''', (descripcion,id))
-
-    conn.commit()
-    conn.close()
 
 
 def cambiar_categoria_de_subcategoria(id_subcategoria,id_nueva_categoria):
@@ -286,34 +197,28 @@ def cambiar_categoria_de_subcategoria(id_subcategoria,id_nueva_categoria):
     conn.commit()
     conn.close()
 
-def cambiar_tipo_de_categoria(id_subcategoria,tipo):
-
-    conn = sqlite3.connect(DB_NAME)
-    cursor = conn.cursor()
-  #  print ("update "+id +" con "+ descripcion)
-   # Insertar
-    cursor.execute('''UPDATE categorias
-                         SET tipo = ?
-                       WHERE id = ?
-                   ''', (tipo,id_subcategoria))
-
-    conn.commit()
-    conn.close()
 
 
-#funcion que crea un nuevo medio de pago
-def crear_nuevo_medio_pago(tipo,descripcion):
-    conn = sqlite3.connect(DB_NAME)
-    cursor = conn.cursor()
 
-    #print ("guradando en db "+descripcion + " cat")
-   # Insertar
-    cursor.execute('''INSERT
-                        INTO medios_pago (descripcion,tipo,activo)
-                      VALUES (?,?,1)
-                   ''', (descripcion,tipo))
 
-    conn.commit()
-    conn.close()
+# Diccionario para almacenar los ids de usuarios y no ir a la db cada vez que se necesita
+cache_ids_usuarios = {}
 
+async def id_usuario_db(user_id):
+
+    if  user_id in cache_ids_usuarios:
+        # uso en valor en el cache
+        id_usuario= cache_ids_usuarios[user_id]
+    else:
+        # Obtener el resultado
+        id_usuario = await select_sql("SELECT id FROM usuarios where user_id = "+str(user_id))
+
+        if len( id_usuario) == 1:
+            cache_ids_usuarios[user_id]=id_usuario[0][0]
+            id_usuario= cache_ids_usuarios[user_id]
+        else:
+            print ('USUARIO '+ str(user_id) +' NO CARGADO')
+            cache_ids_usuarios[user_id]=-1
+
+    return id_usuario
 

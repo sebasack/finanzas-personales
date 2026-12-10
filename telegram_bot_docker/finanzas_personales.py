@@ -24,37 +24,13 @@ def es_numero(texto):
         return False
 
 
-# Diccionario para almacenar los ids de usuarios y no ir a la db cada vez que se necesita
-cache_ids_usuarios = {}
-
-async def id_usuario_db(user_id):
-
-    if  user_id in cache_ids_usuarios:
-        # uso en valor en el cache
-        id_usuario= cache_ids_usuarios[user_id]
-    else:
-        # Obtener el resultado
-        id_usuario = await consulta_sql("SELECT id FROM usuarios where user_id = "+str(user_id))
-
-        if len( id_usuario) == 1:
-            cache_ids_usuarios[user_id]=id_usuario[0][0]
-            id_usuario= cache_ids_usuarios[user_id]
-        else:
-            print ('USUARIO '+ str(user_id) +' NO CARGADO')
-            cache_ids_usuarios[user_id]=-1
-
-    return id_usuario
-
-
-
-
 
 # Función que muestra el contenido de la base de datos
 async def mostrar_operaciones(query):
 
     items_str="No hay operaciones para mostrar."
 
-    items = await consulta_sql('''SELECT op.fecha  || ' ' || us.nombre || ' $' || op.importe
+    items = await select_sql('''SELECT op.fecha  || ' ' || us.nombre || ' $' || op.importe
                                     FROM operaciones op
                                          JOIN usuarios us on us.id=op.id_usuario
                                    ORDER BY op.fecha
@@ -81,7 +57,7 @@ def formatear_numero(n):
 # Función que muestra el contenido de la base de datos
 async def mostrar_saldos(query):
     items_str = "No hay saldos para mostrar."
-    items = await consulta_sql('''SELECT descripcion,
+    items = await select_sql('''SELECT descripcion,
                                          COALESCE(saldo, 0)
                                     FROM medios_pago mp   ''')
     if items:
@@ -109,12 +85,8 @@ async def mostrar_saldos(query):
 # Función que procesa los mensajes de texto
 async def process_message(update: Update, context):
 
-
     user_id = update.message.from_user.id
     chat_id = update.message.chat_id
-
-
-
     await id_usuario_db(user_id)
 
     text = update.message.text
@@ -127,12 +99,11 @@ async def process_message(update: Update, context):
     else:
          print ('USERID NO DEFINIDO')
 
-
     print("_____________________________ process_message _____________________________")
-    print('UPDATE:')
-    pprint(update)
+    #print('UPDATE:')
+    #pprint(update)
 
-    print ('TEXTO INGRESADO:' + text)
+    print ("TEXTO INGRESADO:'" + text+"'")
     print('user_states:')
     pprint ( user_states)
 
@@ -144,12 +115,11 @@ async def process_message(update: Update, context):
     text = text.strip()
 
 
-
-
+    ###################################### categorias ######################################
     if estado.startswith( 'nueva_categoria'):
     #    print(user_states[user_id]['estado'])
 
-        guardar_nueva_categoria(text)
+        insert_sql('categorias', ('descripcion',), (text,))
 
         print('Se creo una nueva categoria llamada "'+text+'"')
         await update.message.reply_text('Se creo una nueva categoria llamada "'+text+'"')
@@ -162,12 +132,17 @@ async def process_message(update: Update, context):
         id = estado.split('_')[2]
         descripcion = estado.split('_')[3]
 
-        actualizar_descripcion_categoria(id,text)
+
+        update_sql('categorias',('descripcion',),(text,),'id = ' + str(id))
+
+
         print('Se reemplazo la descripcion de la categoria "'+descripcion+'" por "'+text+'"')
         await update.message.reply_text('Se reemplazo la descripcion de la categoria "'+descripcion+'" por "'+text+'"')
 
         #limpio el estado
         user_states[user_id] = {"estado":""}
+
+    ###################################### subcategorias ######################################
 
     elif estado.startswith( 'nue_sub_') and estado.endswith( '_desc')  :
          # saco los datos del estado    nueva_sub_1_5_Esparcimiento ⚽🛣_cat
@@ -177,7 +152,8 @@ async def process_message(update: Update, context):
         descripcion_cat = estado.split('_')[3]
 
 
-        crear_nueva_categoria(id_cat,text)
+        insert_sql('subcategorias',('id_categoria','descripcion'),(id_cat,text))
+
         print('Se creo la nueva subcategoria "'+text+' en la categoria "'+descripcion_cat + '"')
         await update.message.reply_text('Se creo la nueva subcategoria "'+text+'" en la categoria "'+descripcion_cat + '"')
 
@@ -190,7 +166,8 @@ async def process_message(update: Update, context):
         id = estado.split('_')[2]
         descripcion = estado.split('_')[3]
 
-        actualizar_descripcion_categoria(id,text)
+        update_sql('categorias',('descripcion',),(text,),'id = ' + str(id))
+
 
        # print('Se reemplazo la descripcion de la sucategoria "'+descripcion+'" por "'+text+'"')
         await update.message.reply_text('Se cambio la descripcion de la subcategoria "'+descripcion+'" por "'+text+'"')
@@ -198,10 +175,12 @@ async def process_message(update: Update, context):
         #limpio el estado
         user_states[user_id] = {"estado":""}
 
+    ###################################### medios ######################################
+
     elif estado.startswith( 'nuevo_medio_') and estado.endswith( '_desc'):
         tipo = estado.split('_')[2]
 
-        crear_nuevo_medio_pago(tipo,text)
+        insert_sql('medios_pago',('descripcion','tipo'),(text,tipo))
 
        # print('Se reemplazo la descripcion de la sucategoria "'+descripcion+'" por "'+text+'"')
         await update.message.reply_text('Se creo el nuevo medio de pago "'+text+'"')
@@ -294,7 +273,7 @@ async def process_message(update: Update, context):
             await update.message.reply_text('El valor ingresado no es un numero entre 1 y 31, no se actualizo el dia de pago del medio de pago')
 
 
-
+    ############################################################################
 
     elif es_numero(text):
 
@@ -307,16 +286,16 @@ async def process_message(update: Update, context):
 
         # Actualiza el estado del usuario
         user_states[user_id]['importe'] =importe
-        await menu_categoria(update)
+        await menu_cargar_categoria_operacion(update)
     else:
         user_states[user_id] = {"estado":""}
         if text.lower() == 'menu':
             await menu_principal(update)
-        if text.lower() == 'saldos':
+        elif text.lower() == 'saldos':
             await mostrar_saldos(update)
-        if text.lower() == 'operaciones':
+        elif text.lower() == 'operaciones':
             await mostrar_operaciones(update)
-        if text.lower() == 'matar bot':
+        elif text.lower() == 'matar bot':
             exit()
         else:
             await update.message.reply_text('"' + text + '" no es una opcion valida!')
@@ -333,20 +312,17 @@ async def button_handler(update: Update, context):
     # Obtiene el dato del botón presionado
     option = query.data
 
-    print("BOTON MENU: " + option)
 
     user_id = query.from_user.id
     chat_id =query.message.chat.id
     id_usuario = await id_usuario_db(user_id)
 
-
+    #print('UPDATE:')
+    #pprint(update)
+    #print(  " user_id:    " + str(user_id)+"\n id_usuario: " + str(id_usuario)+"\n chat_id:    " +str(chat_id) +"\n user_states:")
 
     print("_____________________________ button_handler _____________________________")
-
-    print('UPDATE:')
-    pprint(update)
-
-    print('user_states:')
+    print("BOTON PRESIONADO MENU: " + option)
     pprint(user_states)
 
    # print( user_states[user_id] )
@@ -355,33 +331,39 @@ async def button_handler(update: Update, context):
         # Mostrar el contenido de la base de datos
         await show_db_content(query)
 
-    elif option.startswith( 'categoria_' ):
+    ########################################## BOTONES CARGA OPERACION #########################################
+
+    elif option.startswith( 'categoriaOperacion_' ):
         # busco el codigo de categoria y la descripcion
         partes_categoria = option.split('_')
 
         # Actualiza el estado del usuario
-        user_states[user_id]['id_categoria'] = partes_categoria[1]
-        user_states[user_id]['tipo_categoria'] =partes_categoria[2]
-        user_states[user_id]['categoria'] =partes_categoria[3]
-        await menu_subcategoria(query)
+        user_states[user_id]['id_categoria']   = partes_categoria[1]
+        user_states[user_id]['tipo_categoria'] = partes_categoria[2]
+        user_states[user_id]['categoria']      = partes_categoria[3]
 
-    elif option.startswith( 'subcategoria_' ):
+        #voy al menu para que elija subcategorias
+        await menu_subcategoriaOperacion(query)
+
+    elif option.startswith( 'subcategoriaOperacion_' ):
         # busco el codigo de subcategoria y la descripcion
         partes_subcategoria = option.split('_')
 
         # Actualiza el estado del usuario
-        user_states[user_id]['id_subcategoria'] =partes_subcategoria[1]
-        user_states[user_id]['subcategoria'] =partes_subcategoria[2]
+        user_states[user_id]['id_subcategoria'] = partes_subcategoria[1]
+        user_states[user_id]['subcategoria']    = partes_subcategoria[2]
+
+        # voy al menu para que elija medio de pago
         await menu_medio_de_pago(query,id_usuario)
 
-    elif option.startswith( 'mediopago_' ):
+    elif option.startswith('mediopagoOperacion_'):
 
         # busco el codigo de categoria y la descripcion
         partes_medio_pago = option.split('_')
 
         # Actualiza el estado del usuario
-        user_states[user_id]['id_medio_pago'] =partes_medio_pago[1]
-        user_states[user_id]['medio_pago'] =partes_medio_pago[2]
+        user_states[user_id]['id_medio_pago'] = partes_medio_pago[1]
+        user_states[user_id]['medio_pago']    = partes_medio_pago[2]
         await query.edit_message_text(text=str(user_states[user_id]['importe']) + " pesos en '" + user_states[user_id]['subcategoria']+ "' con '" + user_states[user_id]['medio_pago'] + "'")
 
         #print(str(user_states[user_id]['importe']) + ";" + user_states[user_id]['subcategoria']+ ";" + user_states[user_id]['medio_pago']+ ";" + user_states[user_id]['tipo_categoria'])
@@ -389,22 +371,22 @@ async def button_handler(update: Update, context):
         id_usuario = await id_usuario_db( user_id)
 
         # Guardar el mensaje en la base de datos
-        guardar_operacion(id_usuario, float(user_states[user_id]['importe']), user_states[user_id]['id_subcategoria'],user_states[user_id]['id_medio_pago'])
+        insert_sql('operaciones',
+                   ('id_usuario','importe', 'id_subcategoria', 'id_medio_pago'),
+                   (id_usuario, float(user_states[user_id]['importe']), user_states[user_id]['id_subcategoria'], user_states[user_id]['id_medio_pago']))
+
 
         # actualizo los saldos del medio de pago
         actualizar_saldos(user_states[user_id]['id_medio_pago'],user_states[user_id]['importe'],user_states[user_id]['tipo_categoria'])
 
         user_states[user_id] = {"estado":""}
 
-    elif option == 'cambiar_categoria' :
+    elif option == 'cambiar_categoriaOperacion' :
 
-        #establezco el estado para poder actualizar cuado cargue el nombre
-        user_states[user_id]['estado'] ='agregando_nueva_categoria'
+        await menu_cargar_categoria_operacion(update)
 
-        await menu_categoria(update)
-
-    elif option ==  'cambiar_subcategoria' :
-        await menu_subcategoria(update.callback_query)
+    elif option ==  'cambiar_subcategoriaOperacion' :
+        await menu_subcategoriaOperacion(update.callback_query)
 
     elif option ==  'cancelar' :
         await query.edit_message_text("Ingreso cancelado")
@@ -419,7 +401,7 @@ async def button_handler(update: Update, context):
     elif option ==  'operaciones' :
         await mostrar_operaciones( update.callback_query)
 
-###################################################################################
+    ########################################## BOTONES CATEGORIAS #########################################
     # menues configuracion categorias
     elif option ==  'categorias' :
         await menu_editar_categorias( update.callback_query)
@@ -458,7 +440,7 @@ async def button_handler(update: Update, context):
 
 
         # cambio el tipo de la subcategoria
-        cambiar_tipo_de_categoria(id_categoria,tipo)
+        update_sql('categorias',('tipo',),(tipo,),'id = ' + str(id_categoria))
 
         # print('Se elimino la categoria "'+descripcion+'"')
         await query.edit_message_text('Se asigno el tipo "'+descripcion_tipo+'"' + " a la categoria")
@@ -473,7 +455,7 @@ async def button_handler(update: Update, context):
         id = option.split('_')[2]
 
         # elimino la categoria
-        eliminar_categoria(id)
+        delete_sql('categorias','id = '+str(id))
 
         print('Se elimino la categoria "'+descripcion+'"')
         await query.edit_message_text('Se elimino la categoria "'+descripcion+'"')
@@ -485,7 +467,8 @@ async def button_handler(update: Update, context):
        # print('modificar categoria')
         await menu_elegir_tipo_modificacion_categoria( update.callback_query)
 
-###################################################################################
+
+    ########################################## BOTONES SUBCATEGORIAS #########################################
     elif option ==  'subcategorias' :
         await menu_editar_subcategorias( update.callback_query)
 
@@ -531,7 +514,7 @@ async def button_handler(update: Update, context):
         descripcion = option.split('_')[3]
 
         # elimino la categoria
-        eliminar_categoria(id)
+        delete_sql('categorias','id = '+str(id))
 
         print('Se elimino la subcategoria "'+descripcion+'"')
         await query.edit_message_text('Se elimino la subcategoria "'+descripcion+'"')
@@ -542,7 +525,8 @@ async def button_handler(update: Update, context):
         await menu_modificar_subcategoria(update.callback_query)
 
 
-###################################################################################
+
+    ########################################## BOTONES MEDIOS PAGO #########################################
     elif option ==  'medios_pago' :
         await menu_editar_medios_pago( update.callback_query)
 
@@ -621,15 +605,19 @@ async def button_handler(update: Update, context):
         await menu_modificar_medio_pago( update.callback_query)
 
 
-###################################################################################
+
+    ########################################## BOTONES USUARIOS #########################################
     elif option ==  'usuarios' :
         await menu_editar_usuarios( update.callback_query)
-###################################################################################
+
+
     else:
         # Responder con la opción elegida
         await query.edit_message_text(f"OPCION NO VALIDA:    {option}")
 
         user_states[user_id] = {"estado":""}
+
+
 
 # Función que maneja el comando /menu
 async def menu_command(update: Update, context):
@@ -641,19 +629,7 @@ def main():
     # Inicializa la base de datos
     init_db()
 
-
-    # insert_sql('usuarios',['id','nombre'],(5,'nuevousuario'))
-    #print(select_sql('select * from usuarios'))
-
-    # update_sql('usuarios',['nombre'],('otrousuario',),'id = 5')
-    # print(select_sql('select * from usuarios'))
-
-    # delete_sql('usuarios','id = 5')
-    # print(select_sql('select * from usuarios'))
-
-
-
-    # Crea la aplicación y pásale tu token
+    # Crea la aplicación y le pasa el token
     application = ApplicationBuilder().token(TOKEN).build()
 
     # Maneja todos los mensajes de texto
@@ -663,11 +639,9 @@ def main():
     # Maneja las respuestas de los botones
     application.add_handler(CallbackQueryHandler(button_handler))
 
-
     # Maneja el comando /menu
     command_handler = CommandHandler("menu", menu_command)
     application.add_handler(command_handler)
-
 
     # Inicia el bot y empieza a hacer polling
     print("El bot está funcionando...")

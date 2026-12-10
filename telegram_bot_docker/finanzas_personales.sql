@@ -50,7 +50,7 @@ CREATE TABLE IF NOT EXISTS usuarios (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     nombre TEXT NOT NULL,
     user_id INTEGER,                    -- id de usuario de telegram
-    nivel INTEGER NOT NULL DEFAULT 1,   --0=admin, 1=usuario
+    nivel INTEGER NOT NULL DEFAULT 1,   -- 0=admin, 1=usuario
     activo INTEGER NOT NULL DEFAULT 1 CHECK (activo IN (0, 1))
 );
 

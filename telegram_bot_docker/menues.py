@@ -3,6 +3,8 @@ from telegram import Update, InlineKeyboardButton, InlineKeyboardMarkup, Keyboar
 from telegram.ext import ApplicationBuilder, CommandHandler, MessageHandler, CallbackQueryHandler, filters,ConversationHandler
 
 
+from pprint import pprint
+
 from lib_db import * #Importamos todas las funciones de base de datos
 
 
@@ -17,38 +19,50 @@ user_states = {}
 #####################################################################################################################
 
 # Función que muestra el menú de botones
-async def menu_categoria(update: Update):
+async def menu_cargar_categoria_operacion(update: Update):
+
+    #pprint(update)
+
+
+    print("_____________________________ menu_cargar_categoria_operacion _____________________________")
+    pprint(user_states)
 
 
     # cargo las categorias desde la db
-    filas = await consulta_sql('''SELECT id,
-                                         descripcion,
-                                         tipo
-                                    FROM categorias''')
-
+    filas = await select_sql('''SELECT id,
+                                       descripcion,
+                                       tipo
+                                  FROM categorias''')
     keyboard = []
     for fila in filas:
         descripcion = fila[1]
-        id = 'categoria_' + repr(fila[0]) + '_' + repr(fila[2]) + '_' + fila[1]
-        keyboard.append([InlineKeyboardButton(descripcion, callback_data= id)])
+        callback = 'categoriaOperacion_' + repr(fila[0]) + '_' + repr(fila[2]) + '_' + fila[1]
+        keyboard.append([InlineKeyboardButton(descripcion, callback_data= callback)])
 
     keyboard.append([InlineKeyboardButton('Cancelar operacion', callback_data= 'cancelar')])
     reply_markup = InlineKeyboardMarkup(keyboard)
 
+
+    #muestro el mensaje y los botones para elegir la categoria
     if update.message:
-      #  print('vengo de ingreso de importe')
+
+        print('vengo de ingreso de importe')
         user_id = update.message.from_user.id
-         # Envía el menú de botones
+            # Envía el menú de botones
         await update.message.reply_text("Ingresaste $" + str(user_states[user_id]['importe'])  + " Elige una Categoria:", reply_markup=reply_markup)
+
     else:
-       # print("estoy cambiando categoria")
+        print("estoy cambiando categoria")
         user_id = update.callback_query.from_user.id
         # Envía el menú de botones
         await update.callback_query.edit_message_text("Ingresaste $" + str(user_states[user_id]['importe'])  + " Elige una Categoria:", reply_markup=reply_markup)
 
 
 # Función que muestra el menú de botones
-async def menu_subcategoria(query):
+async def menu_subcategoriaOperacion(query):
+
+    print('_____________________________ menu_subcategoriaOperacion _____________________________')
+    pprint(user_states)
 
     user_id = query.from_user.id
 
@@ -57,22 +71,21 @@ async def menu_subcategoria(query):
 
 
      # cargo las subcategorias desde la db
-    filas = await consulta_sql('''SELECT id,
-                                         descripcion
-                                    FROM subcategorias
-                                   WHERE activo = 1 AND
-                                         id_categoria = ''' + str(id_categoria ))
-
+    filas = await select_sql('''SELECT id,
+                                       descripcion
+                                  FROM subcategorias
+                                 WHERE activo = 1 AND
+                                       id_categoria = ''' + str(id_categoria ))
 
   #  print(filas)
 
     keyboard = []
     for fila in filas:
         descripcion = fila[1]
-        id = 'subcategoria_' + repr(fila[0]) + '_' + fila[1]
-        keyboard.append([InlineKeyboardButton(descripcion, callback_data= id)])
+        callback = 'subcategoriaOperacion_' + repr(fila[0]) + '_' + fila[1]
+        keyboard.append([InlineKeyboardButton(descripcion, callback_data= callback)])
 
-    keyboard.append([InlineKeyboardButton('Cambiar Categoria', callback_data= 'cambiar_categoria')])
+    keyboard.append([InlineKeyboardButton('Cambiar Categoria', callback_data= 'cambiar_categoriaOperacion')])
     keyboard.append([InlineKeyboardButton('Cancelar', callback_data= 'cancelar')])
     reply_markup = InlineKeyboardMarkup(keyboard)
 
@@ -93,7 +106,7 @@ async def menu_medio_de_pago(query,id_usuario):
 
     # cargo los medios de pago de la subcategoria desde la db
     #filas = await  listar_medios_pago(id_subcategoria)
-    filas = await consulta_sql('''
+    filas = await select_sql('''
                      select mp.id,
                             mp.descripcion
                        from usuarios us
@@ -108,11 +121,11 @@ async def menu_medio_de_pago(query,id_usuario):
     keyboard = []
     for fila in filas:
         descripcion = fila[1]
-        id = 'mediopago_' + repr(fila[0])+ '_' +  fila[1]
+        callback = 'mediopagoOperacion_' + repr(fila[0])+ '_' +  fila[1]
 
-        keyboard.append([InlineKeyboardButton(descripcion, callback_data= id)])
+        keyboard.append([InlineKeyboardButton(descripcion, callback_data= callback)])
 
-    keyboard.append([InlineKeyboardButton('Cambiar Subcategoria', callback_data= 'cambiar_subcategoria')])
+    keyboard.append([InlineKeyboardButton('Cambiar Subcategoria', callback_data= 'cambiar_subcategoriaOperacion')])
     keyboard.append([InlineKeyboardButton('Cancelar', callback_data= 'cancelar')])
 
     reply_markup = InlineKeyboardMarkup(keyboard)
@@ -195,13 +208,12 @@ async def menu_editar_categorias(update: Update):
     keyboard = [[InlineKeyboardButton('Nueva Categoria', callback_data= 'nueva_categoria')]]
 
     # cargo las categoria desde la db
-    filas = await consulta_sql("SELECT id, descripcion FROM categorias")
+    filas = await select_sql("SELECT id, descripcion FROM categorias")
 
     for fila in filas:
         descripcion = fila[1]
-        id = 'modificar_categoria_' + repr(fila[0])+ '_' +  fila[1]
-
-        keyboard.append([InlineKeyboardButton(descripcion, callback_data= id)])
+        callback = 'modificar_categoria_' + repr(fila[0])+ '_' +  fila[1]
+        keyboard.append([InlineKeyboardButton(descripcion, callback_data = callback)])
 
     keyboard.append( [InlineKeyboardButton('Cancelar', callback_data= 'cancelar')])
 
@@ -229,7 +241,7 @@ async def menu_elegir_tipo_modificacion_categoria(update: Update):
 
 
     #busco en la db si la categoria esta en uso, si lo esta no puedo eliminarla
-    en_uso = await consulta_sql("select count(*) from subcategorias  where id_categoria = "+id_anterior)
+    en_uso = await select_sql("select count(*) from subcategorias  where id_categoria = "+id_anterior)
     if en_uso[0][0] == 0:
         keyboard.append([InlineKeyboardButton('Eliminar', callback_data= datos_categoria+'_eliminar')])
 
@@ -293,7 +305,7 @@ async def menu_editar_subcategorias(update: Update):
 
 
     # cargo las subcategoria desde la db
-    filas = await consulta_sql('''
+    filas = await select_sql('''
                                SELECT sub.id,
                                       sub.descripcion,
                                       cat.descripcion
@@ -305,10 +317,8 @@ async def menu_editar_subcategorias(update: Update):
 
     for fila in filas:
         descripcion = fila[1] +' ('+ fila[2]+')'
-        id = 'mod_sub_' + repr(fila[0])+'_'+fila[1]
-       # print(id)
-
-        keyboard.append([InlineKeyboardButton(descripcion, callback_data= id)])
+        callback = 'mod_sub_' + repr(fila[0])+'_'+fila[1]
+        keyboard.append([InlineKeyboardButton(descripcion, callback_data= callback)])
 
     keyboard.append( [InlineKeyboardButton('Cancelar', callback_data= 'cancelar')])
 
@@ -329,7 +339,7 @@ async def menu_cargar_nueva_subcategoria_categoria(update: Update):
     datos_categoria = update.data
 
     # cargo las categorias desde la db
-    filas = await consulta_sql('''
+    filas = await select_sql('''
                                SELECT id,
                                       descripcion
                                  FROM categorias sub
@@ -339,10 +349,8 @@ async def menu_cargar_nueva_subcategoria_categoria(update: Update):
     keyboard = []
     for fila in filas:
         descripcion = fila[1]
-        id = datos_categoria +'_'+ repr(fila[0]) + '_'+ repr(fila[1]) + '_desc'
-      #  print(id)
-
-        keyboard.append([InlineKeyboardButton(descripcion, callback_data= id)])
+        callback = datos_categoria +'_'+ repr(fila[0]) + '_'+ repr(fila[1]) + '_desc'
+        keyboard.append([InlineKeyboardButton(descripcion, callback_data= callback)])
 
     keyboard.append( [InlineKeyboardButton('Cancelar', callback_data= 'cancelar')])
 
@@ -363,7 +371,7 @@ async def menu_modificar_subcategoria(update: Update):
                 [InlineKeyboardButton('Categoria', callback_data=  datos_subcategoria+'_cat')]]
 
     #busco en la db si la subcategoria esta en uso, si lo esta no puedo eliminarla
-    en_uso = await consulta_sql(''' select (select count(*)
+    en_uso = await select_sql(''' select (select count(*)
                                               from operaciones ope
                                              where ope.id_subcategoria = sub.id),
                                            sub.descripcion
@@ -389,7 +397,7 @@ async def menu_cargar_nueva_categoria_subcategoria(update: Update):
    # descripcion_anterior = datos_subcategoria.split('_')[3]
 
     # cargo las categorias desde la db
-    filas = await consulta_sql('''SELECT id,
+    filas = await select_sql('''SELECT id,
                                          descripcion
                                     FROM categorias sub
                                 ORDER BY descripcion ''')
@@ -397,10 +405,8 @@ async def menu_cargar_nueva_categoria_subcategoria(update: Update):
     keyboard = []
     for fila in filas:
         descripcion = fila[1]
-        id = datos_subcategoria +'_'+ repr(fila[0])  + '_ncat'
-      #  print(id)
-
-        keyboard.append([InlineKeyboardButton(descripcion, callback_data= id)])
+        callback = datos_subcategoria +'_'+ repr(fila[0])  + '_ncat'
+        keyboard.append([InlineKeyboardButton(descripcion, callback_data= callback)])
 
     keyboard.append( [InlineKeyboardButton('Cancelar', callback_data= 'cancelar')])
 
@@ -423,7 +429,7 @@ async def menu_editar_medios_pago(update: Update):
     keyboard = [[InlineKeyboardButton('Nuevo Medio de Pago', callback_data= 'nuevo_medio')]]
 
     #busco en la db si la categoria esta en uso, si lo esta no puedo eliminarla
-    filas = await consulta_sql("SELECT id, descripcion, tipo, activo FROM medios_pago ORDER BY tipo, id")
+    filas = await select_sql("SELECT id, descripcion, tipo, activo FROM medios_pago ORDER BY tipo, id")
 
 
     for fila in filas:
